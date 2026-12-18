@@ -1,1357 +1,615 @@
 
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Radha Kumari | .NET Developer | C#, ASP.NET Core, SQL Server and Web API">
-<title>Radha Kumari | .NET Developer Portfolio</title>
-
+<meta name="theme-color" content="#0b1020">
+<title>Radha Kumari | .NET Developer</title>
+<meta name="description" content="Radha Kumari - .NET Developer specializing in C#, ASP.NET Core, Web API and SQL Server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --bg:#0b1020;
-  --surface:#111a2e;
-  --surface2:#17223a;
-  --card:#111b30;
-  --text:#edf2ff;
-  --muted:#98a6bf;
-  --line:rgba(160,180,220,.13);
-  --primary:#8275f5;
-  --secondary:#36c8d5;
-  --glow:rgba(130,117,245,.15);
-  --nav:rgba(11,16,32,.88);
-  --shadow:0 20px 60px rgba(0,0,0,.25);
+:root {
+ --bg:#0b1020;
+ --surface:#11182b;
+ --card:#151e33;
+ --text:#edf0fa;
+ --muted:#9ba8c0;
+ --border:rgba(160,175,210,.15);
+ --accent:#9a8aff;
+ --accent2:#56d6c4;
+ --shadow:0 20px 55px rgba(0,0,0,.22);
+ --nav:rgba(11,16,32,.88);
 }
-[data-theme="light"]{
-  --bg:#f5f7fc;
-  --surface:#ffffff;
-  --surface2:#edf1f8;
-  --card:#ffffff;
-  --text:#17223a;
-  --muted:#65718a;
-  --line:rgba(35,52,85,.12);
-  --primary:#6555d9;
-  --secondary:#078b9b;
-  --glow:rgba(101,85,217,.10);
-  --nav:rgba(245,247,252,.90);
-  --shadow:0 20px 60px rgba(35,52,85,.09);
+body.light {
+ --bg:#f5f6fb;
+ --surface:#fff;
+ --card:#fff;
+ --text:#182039;
+ --muted:#65718a;
+ --border:rgba(45,55,90,.13);
+ --accent:#6958c7;
+ --accent2:#159c91;
+ --shadow:0 15px 40px rgba(35,45,85,.08);
+ --nav:rgba(245,246,251,.9);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  line-height:1.65;
-  overflow-x:hidden;
-  transition:background .3s,color .3s;
+ background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif;line-height:1.65;
+ transition:background .25s,color .25s;
 }
-a{text-decoration:none;color:inherit}
+a{color:inherit;text-decoration:none}
 button{font:inherit}
-.container{width:min(1160px,91%);margin:auto}
-.mono{font-family:"DM Mono",monospace}
-.gradient{
-  background:linear-gradient(110deg,var(--primary),var(--secondary));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.container{width:min(1120px,calc(100% - 42px));margin:auto}
+.navbar{
+ position:sticky;top:0;z-index:100;
+ background:var(--nav);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
 }
-.eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:var(--secondary);
-  font:11px "DM Mono",monospace;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.eyebrow:before{
-  content:"";
-  width:22px;
-  height:1px;
-  background:var(--secondary);
-}
-.grid-bg{
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  pointer-events:none;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:65px 65px;
-  opacity:.24;
-  mask-image:linear-gradient(to bottom,black,transparent 80%);
-}
-.glow{
-  position:fixed;
-  width:420px;
-  height:420px;
-  border-radius:50%;
-  background:var(--glow);
-  filter:blur(100px);
-  top:100px;
-  left:-220px;
-  z-index:-2;
-  pointer-events:none;
-}
-.glow.right{
-  left:auto;
-  right:-250px;
-  top:55%;
-  background:rgba(54,200,213,.08);
-}
-.section{padding:100px 0}
-.section-head{max-width:650px;margin-bottom:42px}
-.section-head h2{
-  font-size:clamp(30px,4vw,43px);
-  line-height:1.2;
-  letter-spacing:-1.7px;
-  margin:13px 0;
-}
-.section-head p{color:var(--muted);font-size:14px}
-
-/* NAVIGATION */
-.nav-wrap{
-  position:fixed;
-  top:0;left:0;right:0;
-  z-index:100;
-  background:var(--nav);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
-}
-nav{
-  height:75px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-weight:800;
-  letter-spacing:-.4px;
-}
-.brand-icon{
-  width:39px;height:39px;
-  display:grid;place-items:center;
-  border-radius:11px;
-  background:linear-gradient(135deg,var(--primary),var(--secondary));
-  color:white;
-  font:700 15px "DM Mono",monospace;
-}
-.brand small{
-  display:block;
-  color:var(--muted);
-  font:9px "DM Mono",monospace;
-  letter-spacing:1.5px;
-}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:21px;font-weight:800;letter-spacing:-1px}
+.brand span{color:var(--accent)}
 .nav-links{display:flex;align-items:center;gap:27px}
-.nav-links a{
-  color:var(--muted);
-  font-size:12px;
-  font-weight:600;
-  transition:.2s;
-}
-.nav-links a:hover{color:var(--primary)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.theme-btn,.menu-btn{
-  width:39px;height:39px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:var(--surface);
-  color:var(--text);
-  cursor:pointer;
-  display:grid;place-items:center;
-  font-size:17px;
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{
+ width:39px;height:39px;border:1px solid var(--border);
+ border-radius:11px;background:var(--card);color:var(--text);
+ cursor:pointer;font-size:17px;
 }
 .menu-btn{display:none}
-.nav-contact{
-  background:var(--text);
-  color:var(--bg);
-  padding:10px 16px;
-  border-radius:9px;
-  font-size:11px;
-  font-weight:800;
+.hero{padding:105px 0 90px;position:relative;overflow:hidden}
+.hero::before{
+ content:"";position:absolute;width:440px;height:440px;
+ right:-120px;top:-120px;border-radius:50%;
+ background:radial-gradient(circle,rgba(133,112,255,.15),transparent 70%);
+ pointer-events:none;
 }
-
-/* HERO */
-.hero{
-  min-height:750px;
-  padding:150px 0 85px;
-  display:flex;
-  align-items:center;
-}
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:65px;
-}
+.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:65px;align-items:center}
 .availability{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  border:1px solid var(--line);
-  background:var(--card);
-  padding:8px 13px;
-  border-radius:30px;
-  color:var(--muted);
-  font:10px "DM Mono",monospace;
-  margin-bottom:25px;
+ display:inline-flex;align-items:center;gap:9px;
+ color:var(--accent2);font-size:12px;font-weight:700;
+ border:1px solid var(--border);border-radius:30px;
+ padding:7px 13px;margin-bottom:23px;
 }
-.dot{
-  width:7px;height:7px;
-  border-radius:50%;
-  background:#36d99a;
-  box-shadow:0 0 10px #36d99a;
+.green-dot{width:7px;height:7px;background:var(--accent2);border-radius:50%;box-shadow:0 0 12px var(--accent2)}
+.hero h1{font-size:clamp(42px,6vw,69px);line-height:1.12;letter-spacing:-3px;font-weight:800}
+.hero h1 .gradient{
+ background:linear-gradient(100deg,var(--accent),var(--accent2));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero h1{
-  font-size:clamp(43px,6vw,69px);
-  line-height:1.08;
-  letter-spacing:-3.5px;
-  font-weight:800;
-}
-.hero h1 .subline{
-  display:block;
-  color:var(--muted);
-  font-size:.57em;
-  font-weight:500;
-  letter-spacing:-1px;
-  margin-top:12px;
-}
-.hero-copy{
-  color:var(--muted);
-  font-size:14px;
-  max-width:550px;
-  margin:24px 0;
-}
-.hero-copy strong{color:var(--text)}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-subtitle{font-size:19px;color:var(--muted);margin:18px 0 14px;font-weight:600}
+.hero-description{max-width:610px;color:var(--muted);font-size:14px;line-height:1.9}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:29px}
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:13px 19px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:800;
-  transition:.25s;
+ padding:12px 19px;border-radius:10px;font-size:13px;
+ font-weight:700;border:1px solid var(--border);
+ display:inline-flex;align-items:center;gap:9px;transition:.2s;
 }
+.btn-primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn-secondary{background:var(--card);color:var(--text)}
 .btn:hover{transform:translateY(-3px)}
-.btn-primary{
-  background:linear-gradient(110deg,var(--primary),#7063df);
-  color:white;
-  box-shadow:0 8px 25px var(--glow);
+.hero-card{
+ position:relative;background:var(--card);
+ border:1px solid var(--border);border-radius:22px;
+ padding:25px;box-shadow:var(--shadow);
 }
-.btn-outline{
-  border:1px solid var(--line);
-  background:var(--card);
-  color:var(--text);
-}
-.hero-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:28px;
-  margin-top:38px;
-}
-.meta-item{font-size:11px;color:var(--muted)}
-.meta-item strong{
-  display:block;
-  color:var(--text);
-  font-size:15px;
-  margin-bottom:3px;
-}
-.meta-item span{font:9px "DM Mono",monospace;letter-spacing:.7px}
-
-/* CODE EDITOR */
-.code-scene{position:relative;perspective:1000px}
-.code-window{
-  border:1px solid rgba(150,170,220,.2);
-  background:#101a2b;
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:0 30px 80px rgba(0,0,0,.35);
-  transform:rotateY(-4deg);
-  transition:.4s;
-}
-.code-window:hover{transform:rotateY(0) translateY(-5px)}
-.window-top{
-  height:47px;
-  padding:0 16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  color:#91a1bc;
-  font:10px "DM Mono",monospace;
-}
-.window-dots{display:flex;gap:6px}
-.window-dots i{
-  width:8px;height:8px;border-radius:50%;
-  background:#ff6979;
-}
-.window-dots i:nth-child(2){background:#f1bd56}
-.window-dots i:nth-child(3){background:#45d49a}
-.code-content{padding:24px 18px 27px}
-.code-line{
-  font:11px/2.1 "DM Mono",monospace;
-  white-space:pre-wrap;
-  color:#d0daf0;
-}
-.ln{display:inline-block;width:27px;color:#566782}
-.purple{color:#c6a2ff}
-.blue{color:#83caff}
-.green{color:#a1e0b0}
-.yellow{color:#f4d58b}
-.comment{color:#778aa8}
-.code-footer{
-  padding:11px 17px;
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid rgba(255,255,255,.08);
-  color:#8392aa;
-  font:9px "DM Mono",monospace;
-}
-.float-tag{
-  position:absolute;
-  z-index:2;
-  padding:10px 14px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:var(--surface);
-  box-shadow:var(--shadow);
-  font:10px "DM Mono",monospace;
-}
-.float-tag.one{top:-20px;right:-15px}
-.float-tag.two{bottom:35px;left:-23px}
-.float-tag b{color:var(--secondary)}
-
-/* TECH STRIP */
-.tech-strip{
-  padding:20px 0;
-  background:var(--card);
-  border-block:1px solid var(--line);
-}
-.tech-list{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:20px;
-}
-.tech-list span{
-  font:11px "DM Mono",monospace;
-  letter-spacing:.5px;
-  color:var(--muted);
-}
-
-/* ABOUT */
-.about-grid{
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:55px;
-  align-items:start;
-}
-.about-card{
-  padding:28px;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:var(--card);
-  box-shadow:var(--shadow);
-}
-.about-mark{
-  width:54px;height:54px;
-  display:grid;place-items:center;
-  border-radius:15px;
-  background:var(--glow);
-  color:var(--primary);
-  font:700 21px "DM Mono",monospace;
-  margin-bottom:19px;
-}
-.about-card h3{font-size:18px;margin-bottom:10px}
-.about-card p{font-size:12px;color:var(--muted)}
-.about-stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:22px;
-}
-.stat{
-  padding:14px;
-  border-radius:10px;
-  background:var(--surface2);
-}
-.stat strong{display:block;font-size:22px;color:var(--primary)}
+.terminal-top{display:flex;gap:7px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.terminal-top i{width:9px;height:9px;border-radius:50%;background:#f17e86}
+.terminal-top i:nth-child(2){background:#e7bf62}
+.terminal-top i:nth-child(3){background:#5ac9a2}
+.code-line{font-family:"DM Mono",monospace;font-size:12px;margin:14px 0;color:var(--muted)}
+.code-key{color:var(--accent)}
+.code-string{color:var(--accent2)}
+.code-value{color:#e8c77b}
+.code-indent{padding-left:19px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{padding:12px 8px;text-align:center;background:var(--surface);border-radius:12px}
+.stat strong{display:block;color:var(--accent);font-size:22px}
 .stat span{font-size:10px;color:var(--muted)}
-.about-text h3{font-size:23px;letter-spacing:-.7px;margin-bottom:15px}
-.about-text p{font-size:13px;color:var(--muted);margin-bottom:14px}
-.about-points{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-  margin-top:22px;
-}
-.point{display:flex;gap:9px;font-size:11px;color:var(--muted)}
-.point i{font-style:normal;color:var(--secondary)}
-
-/* SKILLS */
-.skills-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
+.section{padding:85px 0}
+.section-alt{background:var(--surface)}
+.section-heading{margin-bottom:40px}
+.eyebrow{font-family:"DM Mono",monospace;color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:600}
+.section-heading h2{font-size:clamp(29px,4vw,39px);letter-spacing:-1.5px;margin-top:9px}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:8px}
+.about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:35px}
+.about-copy{color:var(--muted);font-size:14px;line-height:2}
+.about-copy p+p{margin-top:14px}
+.about-panel{padding:25px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.info-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
+.info-row:last-child{border:0}
+.info-row span{color:var(--muted)}
+.info-row strong{text-align:right}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .skill-card{
-  padding:23px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--card);
-  transition:.25s;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:15px;padding:22px;transition:.2s;
 }
-.skill-card:hover,.project-card:hover{
-  transform:translateY(-5px);
-  border-color:var(--primary);
+.skill-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.skill-icon{font-size:23px;margin-bottom:12px}
+.skill-card h3{font-size:15px;margin-bottom:12px}
+.skill-card p{font-size:12px;color:var(--muted);line-height:1.9}
+.tech-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.tech-bubble{
+ cursor:pointer;border:1px solid var(--border);
+ background:var(--card);color:var(--muted);
+ padding:9px 15px;border-radius:30px;font-size:12px;
+ font-weight:700;transition:.2s;
 }
-.skill-icon{
-  width:41px;height:41px;
-  display:grid;place-items:center;
-  border-radius:11px;
-  background:var(--glow);
-  color:var(--primary);
-  font:14px "DM Mono",monospace;
-  margin-bottom:17px;
+.tech-bubble:hover,.tech-bubble.active{
+ color:white;background:var(--accent);
+ border-color:var(--accent);transform:translateY(-2px);
 }
-.skill-card h3{font-size:14px;margin-bottom:13px}
-.tags{display:flex;gap:7px;flex-wrap:wrap}
-.tag{
-  padding:5px 8px;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:var(--surface2);
-  color:var(--muted);
-  font:9px "DM Mono",monospace;
+.tech-output{
+ display:none;margin-top:18px;padding:14px 17px;
+ border-left:3px solid var(--accent);border-radius:8px;
+ background:rgba(140,120,230,.09);color:var(--text);
+ font-size:13px;
 }
-
-/* EXPERIENCE */
-.timeline{max-width:850px;margin-left:8px;position:relative}
-.timeline:before{
-  content:"";
-  position:absolute;
-  left:7px;top:8px;bottom:15px;
-  width:1px;
-  background:linear-gradient(var(--primary),var(--secondary),transparent);
+.tech-output.show{display:block}
+.experience-wrap{max-width:900px;margin:auto}
+.experience-timeline{position:relative;padding-left:35px}
+.experience-timeline::before{
+ content:"";position:absolute;left:8px;top:12px;bottom:20px;
+ width:2px;background:linear-gradient(var(--accent),var(--accent2));
 }
-.timeline-item{position:relative;padding:0 0 28px 36px}
-.timeline-item:before{
-  content:"";
-  position:absolute;
-  left:1px;top:7px;
-  width:13px;height:13px;
-  border:3px solid var(--bg);
-  border-radius:50%;
-  background:var(--primary);
-  box-shadow:0 0 0 2px var(--primary);
+.experience-card{
+ position:relative;padding:27px 30px;margin-bottom:25px;
+ border:1px solid var(--border);border-radius:17px;
+ background:var(--card);box-shadow:var(--shadow);transition:.25s;
 }
-.timeline-card{
-  padding:23px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--card);
+.experience-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.experience-dot{
+ position:absolute;left:-34px;top:31px;width:17px;height:17px;
+ border-radius:50%;background:var(--accent);
+ border:4px solid var(--bg);box-shadow:0 0 0 3px rgba(140,120,230,.2);
 }
-.timeline-top{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
+.experience-date{
+ display:inline-block;color:var(--accent);
+ background:rgba(140,120,230,.10);padding:7px 12px;
+ border-radius:7px;font-family:"DM Mono",monospace;
+ font-size:11px;font-weight:700;letter-spacing:1px;
 }
-.timeline-top h3{font-size:16px}
-.timeline-top time{
-  font:10px "DM Mono",monospace;
-  color:var(--secondary);
-}
-.company{font-size:12px;color:var(--primary);margin:5px 0 12px}
-.timeline-card p,.timeline-card li{font-size:12px;color:var(--muted)}
-.timeline-card ul{padding-left:17px;margin-top:10px}
-.timeline-card li{margin:5px 0}
-
-/* PROJECTS */
-.projects-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:17px;
-}
+.experience-card h3{font-size:21px;margin:16px 0 4px}
+.experience-card h4{font-size:14px;color:var(--accent);margin-bottom:13px}
+.experience-card p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:17px}
+.experience-card .tech-cloud{margin-top:0;gap:8px}
+.experience-card .tech-bubble{padding:7px 12px;font-size:11px}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .project-card{
-  position:relative;
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:var(--card);
-  transition:.25s;
-  overflow:hidden;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:16px;padding:23px;transition:.2s;
 }
-.project-card:after{
-  content:"";
-  position:absolute;
-  right:-60px;top:-70px;
-  width:160px;height:160px;
-  background:var(--glow);
-  filter:blur(45px);
-  pointer-events:none;
+.project-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.project-number{font-family:"DM Mono",monospace;color:var(--accent);font-size:11px}
+.project-card h3{font-size:17px;margin:12px 0 8px}
+.project-card p{font-size:13px;color:var(--muted);line-height:1.85}
+.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.project-tags span{font-size:10px;color:var(--accent2);background:rgba(86,214,196,.08);padding:5px 9px;border-radius:5px}
+.project-note{margin-top:23px;color:var(--muted);font-size:12px}
+.education-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.education-card{padding:22px;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.education-card h3{font-size:16px}
+.education-card p{font-size:12px;color:var(--muted);margin-top:7px}
+.education-card strong{display:inline-block;color:var(--accent2);font-size:12px;margin-top:10px}
+.contact-panel{
+ padding:38px;background:var(--card);border:1px solid var(--border);
+ border-radius:20px;display:flex;align-items:center;
+ justify-content:space-between;gap:25px;
 }
-.project-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
-}
-.project-symbol{
-  width:42px;height:42px;
-  display:grid;place-items:center;
-  border-radius:11px;
-  background:var(--glow);
-  color:var(--primary);
-  font:14px "DM Mono",monospace;
-}
-.project-type{
-  color:var(--secondary);
-  font:9px "DM Mono",monospace;
-  letter-spacing:1px;
-}
-.project-card h3{font-size:16px;margin-bottom:9px}
-.project-card p{font-size:12px;color:var(--muted);min-height:65px}
-.project-card .tags{margin-top:16px}
-.project-count{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:20px;
-  margin-top:25px;
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--card);
-  text-align:left;
-}
-.project-count strong{
-  font-size:40px;
-  line-height:1;
-  color:var(--primary);
-}
-.project-count p{font-size:12px;color:var(--muted)}
-
-/* LEARNING */
-.learning-panel{
-  padding:35px;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:20px;
-  align-items:center;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:linear-gradient(120deg,var(--card),var(--glow));
-}
-.learning-panel h3{font-size:21px;margin:10px 0}
-.learning-panel p{max-width:690px;color:var(--muted);font-size:12px}
-.learning-chip{
-  padding:13px 16px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  color:var(--secondary);
-  font:10px "DM Mono",monospace;
-}
-
-/* EDUCATION */
-.edu-card{
-  padding:23px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:var(--card);
-  margin-bottom:12px;
-}
-.edu-card h3{font-size:14px}
-.edu-card p{font-size:11px;color:var(--muted);margin-top:5px}
-
-/* CONTACT */
-.contact-box{
-  padding:52px 30px;
-  text-align:center;
-  border:1px solid var(--line);
-  border-radius:19px;
-  background:linear-gradient(130deg,var(--card),var(--glow));
-}
-.contact-box h2{
-  font-size:clamp(30px,4vw,43px);
-  letter-spacing:-1.5px;
-  margin:14px 0;
-}
-.contact-box p{
-  max-width:550px;
-  margin:0 auto 24px;
-  color:var(--muted);
-  font-size:13px;
-}
-.contact-links{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:24px;
-}
-.contact-links a{
-  padding:8px 12px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--muted);
-  font:10px "DM Mono",monospace;
-  transition:.2s;
-}
-.contact-links a:hover{border-color:var(--primary);color:var(--primary)}
-footer{
-  margin-top:75px;
-  padding:24px 0;
-  border-top:1px solid var(--line);
-}
-.footer-inner{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:14px;
-  color:var(--muted);
-  font:9px "DM Mono",monospace;
-}
-
-/* ANIMATIONS */
-.reveal{
-  opacity:0;
-  transform:translateY(20px);
-  transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:60px}
-  .hero{padding-top:135px}
-  .code-scene{max-width:620px;width:100%;margin:auto}
-  .about-grid{grid-template-columns:1fr;gap:28px}
-  .skills-grid{grid-template-columns:repeat(2,1fr)}
-  .nav-links{gap:15px}
+.contact-panel h2{font-size:28px}
+.contact-panel p{font-size:13px;color:var(--muted);margin-top:9px}
+.contact-links{display:flex;flex-direction:column;gap:11px}
+.contact-links a{font-size:13px;color:var(--accent);font-weight:700}
+.footer{padding:28px 0;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px}
+@media(max-width:850px){
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-card{max-width:550px}
+ .about-grid{grid-template-columns:1fr}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
-  nav{height:68px}
-  .menu-btn{display:grid}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:68px;left:0;right:0;
-    padding:20px 5%;
-    background:var(--surface);
-    border-bottom:1px solid var(--line);
-    flex-direction:column;
-    align-items:flex-start;
-  }
-  .nav-links.open{display:flex}
-  .nav-contact{display:none}
-  .hero{min-height:auto;padding:120px 0 70px}
-  .hero h1{letter-spacing:-2.5px}
-  .section{padding:72px 0}
-  .skills-grid,.projects-grid{grid-template-columns:1fr}
-  .about-points{grid-template-columns:1fr}
-  .float-tag.one{right:-5px}
-  .float-tag.two{left:-5px}
-  .code-content{padding:17px 10px}
-  .code-line{font-size:9px}
-  .learning-panel{grid-template-columns:1fr;padding:25px}
-  .contact-box{padding:38px 18px}
-  .tech-list{justify-content:center}
-  .project-count{gap:14px;padding:20px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    scroll-behavior:auto!important;
-    transition:none!important;
-  }
+ .nav-links{
+  display:none;position:absolute;top:72px;left:0;right:0;
+  padding:20px;background:var(--surface);border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:flex-start;gap:18px;
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .hero{padding:75px 0 60px}
+ .hero h1{letter-spacing:-2px}
+ .section{padding:65px 0}
+ .skill-grid,.project-grid,.education-grid{grid-template-columns:1fr}
+ .contact-panel{align-items:flex-start;flex-direction:column;padding:25px}
+ .footer-inner{flex-direction:column}
+ .experience-card{padding:22px 19px}
+ .experience-card h3{font-size:19px}
 }
 </style>
 </head>
 
 <body>
-
-<div class="grid-bg"></div>
-<div class="glow"></div>
-<div class="glow right"></div>
-
-<!-- NAVBAR -->
-<header class="nav-wrap">
-<nav class="container">
-  <a class="brand" href="#home">
-    <span class="brand-icon">RK</span>
-    <span>
-      RADHA KUMARI
-      <small>SOFTWARE DEVELOPER</small>
-    </span>
-  </a>
-
-  <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-
+<header class="navbar">
+ <div class="container nav-inner">
+  <a href="#home" class="brand">Radha<span>.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#skills">Skills</a>
+   <a href="#experience">Experience</a>
+   <a href="#projects">Projects</a>
+   <a href="#education">Education</a>
+   <a href="#contact">Contact</a>
+  </nav>
   <div class="nav-actions">
-    <button class="theme-btn" id="themeToggle" aria-label="Switch theme">☼</button>
-    <a class="nav-contact" href="#contact">Let's Connect ↗</a>
-    <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+   <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+   <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
   </div>
-</nav>
+ </div>
 </header>
 
 <main>
-
-<!-- HERO -->
 <section class="hero" id="home">
-<div class="container hero-grid">
-
-  <div class="hero-content reveal">
-    <div class="availability">
-      <span class="dot"></span>
-      .NET DEVELOPER · SOFTWARE ENGINEERING
-    </div>
-
-    <div class="eyebrow">HELLO, I'M RADHA KUMARI</div>
-
-    <h1>
-      Building smart
-      <span class="gradient">software.</span>
-      <span class="subline">Creating solutions that matter.</span>
-    </h1>
-
-    <p class="hero-copy">
-      I am a <strong>.NET Developer</strong> with nearly 3 years of
-      professional development experience, focused on building backend
-      applications, REST APIs and database-driven solutions using
-      <strong>C#, ASP.NET Core and SQL Server.</strong>
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
-      <a href="#contact" class="btn btn-outline">Let's Connect ↗</a>
-    </div>
-
-    <div class="hero-meta">
-      <div class="meta-item">
-        <strong>10+ Projects</strong>
-        <span>PROJECT CONTRIBUTIONS</span>
-      </div>
-      <div class="meta-item">
-        <strong>Nearly 3 Years</strong>
-        <span>DEVELOPMENT EXPERIENCE</span>
-      </div>
-      <div class="meta-item">
-        <strong>.NET Developer</strong>
-        <span>BACKEND DEVELOPMENT</span>
-      </div>
-    </div>
+ <div class="container hero-grid">
+  <div>
+   <div class="availability"><span class="green-dot"></span> SOFTWARE DEVELOPER</div>
+   <h1>Hi, I'm <span class="gradient">Radha Kumari.</span></h1>
+   <div class="hero-subtitle">Associate Software Developer | .NET Developer</div>
+   <p class="hero-description">
+    I build reliable backend applications and practical software solutions
+    using C#, ASP.NET Core, Web API and Microsoft SQL Server.
+    Passionate about clean code, database development and solving real-world
+    engineering problems.
+   </p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
+    <a class="btn btn-secondary" href="#contact">Let's Connect</a>
+   </div>
   </div>
 
-  <!-- CODE EDITOR -->
-  <div class="code-scene reveal">
-    <div class="float-tag one"><b>●</b> C# / ASP.NET CORE</div>
-
-    <div class="code-window">
-      <div class="window-top">
-        <div class="window-dots"><i></i><i></i><i></i></div>
-        <span>DeveloperProfile.cs</span>
-        <span>● Connected</span>
-      </div>
-
-      <div class="code-content">
-        <div class="code-line"><span class="ln">01</span><span class="purple">public class</span> <span class="blue">Developer</span></div>
-        <div class="code-line"><span class="ln">02</span>{</div>
-        <div class="code-line"><span class="ln">03</span>    <span class="purple">public string</span> Name = <span class="green">"Radha Kumari"</span>;</div>
-        <div class="code-line"><span class="ln">04</span>    <span class="purple">public string</span> Role = <span class="green">".NET Developer"</span>;</div>
-        <div class="code-line"><span class="ln">05</span></div>
-        <div class="code-line"><span class="ln">06</span>    <span class="purple">public string[]</span> Skills =</div>
-        <div class="code-line"><span class="ln">07</span>    {</div>
-        <div class="code-line"><span class="ln">08</span>        <span class="green">"C#"</span>, <span class="green">"ASP.NET Core"</span>,</div>
-        <div class="code-line"><span class="ln">09</span>        <span class="green">"Web API"</span>, <span class="green">"SQL Server"</span>,</div>
-        <div class="code-line"><span class="ln">10</span>        <span class="green">"Entity Framework"</span>,</div>
-        <div class="code-line"><span class="ln">11</span>        <span class="green">"JavaScript"</span></div>
-        <div class="code-line"><span class="ln">12</span>    };</div>
-        <div class="code-line"><span class="ln">13</span></div>
-        <div class="code-line"><span class="ln">14</span>    <span class="purple">public void</span> BuildSolutions()</div>
-        <div class="code-line"><span class="ln">15</span>    {</div>
-        <div class="code-line"><span class="ln">16</span>        <span class="comment">// Learn. Build. Improve.</span></div>
-        <div class="code-line"><span class="ln">17</span>        <span class="blue">CreateSomethingMeaningful</span>();</div>
-        <div class="code-line"><span class="ln">18</span>    }</div>
-        <div class="code-line"><span class="ln">19</span>}</div>
-      </div>
-
-      <div class="code-footer">
-        <span>UTF-8 · C#</span>
-        <span>Ln 19, Col 1 · Ready</span>
-      </div>
-    </div>
-
-    <div class="float-tag two">✦ <b>Clean Code</b> · Real Solutions</div>
+  <div class="hero-card">
+   <div class="terminal-top"><i></i><i></i><i></i></div>
+   <div class="code-line"><span class="code-key">public class</span> Developer</div>
+   <div class="code-line code-indent">{</div>
+   <div class="code-line code-indent"><span class="code-key">string</span> Name = <span class="code-string">"Radha Kumari"</span>;</div>
+   <div class="code-line code-indent"><span class="code-key">string</span> Role = <span class="code-string">".NET Developer"</span>;</div>
+   <div class="code-line code-indent"><span class="code-key">string</span> Language = <span class="code-string">"C#"</span>;</div>
+   <div class="code-line code-indent"><span class="code-key">string</span> Database = <span class="code-string">"SQL Server"</span>;</div>
+   <div class="code-line code-indent"><span class="code-key">bool</span> ProblemSolver = <span class="code-value">true</span>;</div>
+   <div class="code-line">}</div>
+   <div class="hero-stats">
+    <div class="stat"><strong>10+</strong><span>Projects</span></div>
+    <div class="stat"><strong>2.6+</strong><span>Years*</span></div>
+    <div class="stat"><strong>.NET</strong><span>Specialization</span></div>
+   </div>
   </div>
-
-</div>
+ </div>
 </section>
 
-<!-- TECHNOLOGY STRIP -->
-<div class="tech-strip">
-  <div class="container tech-list">
-    <span>C#</span>
-    <span>ASP.NET CORE</span>
-    <span>WEB API</span>
-    <span>SQL SERVER</span>
-    <span>ENTITY FRAMEWORK</span>
-    <span>JAVASCRIPT</span>
+<section class="section section-alt" id="about">
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">01 / INTRODUCTION</span>
+   <h2>About Me</h2>
+   <p>A little about my development journey.</p>
   </div>
-</div>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-<div class="container">
-
-  <div class="section-head reveal">
-    <div class="eyebrow">ABOUT ME</div>
-    <h2>Developer by passion.<br><span class="gradient">Problem solver by practice.</span></h2>
-    <p>Building maintainable applications and solving real-world software challenges.</p>
-  </div>
-
   <div class="about-grid">
-
-    <div class="about-card reveal">
-      <div class="about-mark">&lt;/&gt;</div>
-      <h3>My Developer Mindset</h3>
-      <p>
-        Curious by nature, focused on practical development and
-        continuously improving my technical skills.
-      </p>
-
-      <div class="about-stats">
-        <div class="stat">
-          <strong>10+</strong>
-          <span>Projects worked on</span>
-        </div>
-        <div class="stat">
-          <strong>~3</strong>
-          <span>Years of experience</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-text reveal">
-      <h3>Hi, I'm Radha — I enjoy turning ideas into working software.</h3>
-
-      <p>
-        I specialize in the Microsoft .NET ecosystem, with hands-on
-        experience in C#, ASP.NET Core, MVC, Web API and ASP.NET Web Forms.
-      </p>
-
-      <p>
-        My development experience includes backend functionality,
-        REST API integration, database-driven applications,
-        SQL Server queries and stored procedures.
-      </p>
-
-      <p>
-        I also enjoy debugging complex issues, improving existing
-        application workflows and working with teams to deliver
-        reliable software solutions.
-      </p>
-
-      <div class="about-points">
-        <div class="point"><i>✦</i> Backend development</div>
-        <div class="point"><i>✦</i> REST API integration</div>
-        <div class="point"><i>✦</i> SQL & database development</div>
-        <div class="point"><i>✦</i> Debugging & maintenance</div>
-      </div>
-    </div>
-
+   <div class="about-copy">
+    <p>
+     I am a software developer specializing in the Microsoft .NET
+     ecosystem, with professional experience in building and maintaining
+     web applications and backend services.
+    </p>
+    <p>
+     My technical experience includes C#, ASP.NET Core, ASP.NET Web Forms,
+     REST APIs, Entity Framework, LINQ and Microsoft SQL Server. I also
+     work with JavaScript, jQuery, HTML, CSS and Bootstrap.
+    </p>
+    <p>
+     I enjoy understanding business requirements, writing maintainable code,
+     optimizing database queries and resolving application issues.
+     I believe in continuous learning and practical problem-solving.
+    </p>
+   </div>
+   <div class="about-panel">
+    <div class="info-row"><span>Full Name</span><strong>Radha Kumari</strong></div>
+    <div class="info-row"><span>Role</span><strong>.NET Developer</strong></div>
+    <div class="info-row"><span>Specialization</span><strong>C# & .NET</strong></div>
+    <div class="info-row"><span>Current Focus</span><strong>Backend Development</strong></div>
+    <div class="info-row"><span>Education</span><strong>MCA</strong></div>
+    <div class="info-row"><span>Projects</span><strong>10+ Contributions</strong></div>
+   </div>
   </div>
-</div>
+ </div>
 </section>
 
-<!-- SKILLS -->
 <section class="section" id="skills">
-<div class="container">
-
-  <div class="section-head reveal">
-    <div class="eyebrow">TECHNICAL EXPERTISE</div>
-    <h2>My technology <span class="gradient">stack.</span></h2>
-    <p>Tools and technologies I use to develop, integrate and maintain applications.</p>
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">02 / TECH STACK</span>
+   <h2>Technical Skills</h2>
+   <p>Tools and technologies I use to build software.</p>
   </div>
 
-  <div class="skills-grid">
-
-    <div class="skill-card reveal">
-      <div class="skill-icon">C#</div>
-      <h3>Backend Development</h3>
-      <div class="tags">
-        <span class="tag">C#</span>
-        <span class="tag">ASP.NET Core</span>
-        <span class="tag">.NET 8</span>
-        <span class="tag">MVC</span>
-        <span class="tag">Web API</span>
-        <span class="tag">Web Forms</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <div class="skill-icon">DB</div>
-      <h3>Database Development</h3>
-      <div class="tags">
-        <span class="tag">SQL Server</span>
-        <span class="tag">T-SQL</span>
-        <span class="tag">Stored Procedures</span>
-        <span class="tag">Joins</span>
-        <span class="tag">Query Optimization</span>
-        <span class="tag">Database Design</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <div class="skill-icon">EF</div>
-      <h3>ORM & Data Access</h3>
-      <div class="tags">
-        <span class="tag">Entity Framework</span>
-        <span class="tag">EF Core</span>
-        <span class="tag">LINQ</span>
-        <span class="tag">ADO.NET</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <div class="skill-icon">UI</div>
-      <h3>Frontend Technologies</h3>
-      <div class="tags">
-        <span class="tag">JavaScript</span>
-        <span class="tag">jQuery</span>
-        <span class="tag">HTML5</span>
-        <span class="tag">CSS3</span>
-        <span class="tag">Bootstrap</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <div class="skill-icon">API</div>
-      <h3>Tools & Integration</h3>
-      <div class="tags">
-        <span class="tag">Postman</span>
-        <span class="tag">Swagger</span>
-        <span class="tag">REST API</span>
-        <span class="tag">JSON</span>
-        <span class="tag">Git</span>
-        <span class="tag">Azure DevOps</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <div class="skill-icon">DEV</div>
-      <h3>Development Practices</h3>
-      <div class="tags">
-        <span class="tag">Debugging</span>
-        <span class="tag">Bug Fixing</span>
-        <span class="tag">API Testing</span>
-        <span class="tag">Production Support</span>
-        <span class="tag">Excel</span>
-      </div>
-    </div>
-
+  <div class="skill-grid">
+   <div class="skill-card">
+    <div class="skill-icon">⌘</div>
+    <h3>Backend Development</h3>
+    <p>C#, ASP.NET Core, ASP.NET MVC, ASP.NET Web Forms, .NET 8, RESTful Web API.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">▤</div>
+    <h3>Database & ORM</h3>
+    <p>Microsoft SQL Server, Stored Procedures, Joins, Query Optimization, Entity Framework, LINQ.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">◈</div>
+    <h3>Frontend Development</h3>
+    <p>HTML5, CSS3, JavaScript, jQuery, Bootstrap and responsive UI integration.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">⇄</div>
+    <h3>API & Integration</h3>
+    <p>REST API development, JSON, API integration, authentication and debugging.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">⚙</div>
+    <h3>Tools & Workflow</h3>
+    <p>Visual Studio, VS Code, SQL Server Management Studio, Postman, Swagger, Git and Azure DevOps.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">⌁</div>
+    <h3>Development Practices</h3>
+    <p>Debugging, bug fixing, production support, application maintenance and problem-solving.</p>
+   </div>
   </div>
-</div>
+
+  <div class="tech-cloud" id="globalTech">
+   <button class="tech-bubble" onclick="selectGlobalTech('C#',this)">C#</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('ASP.NET Core',this)">ASP.NET Core</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('.NET',this)">.NET</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('ASP.NET MVC',this)">ASP.NET MVC</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Web Forms',this)">Web Forms</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Web API',this)">Web API</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('SQL Server',this)">SQL Server</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Entity Framework',this)">Entity Framework</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('LINQ',this)">LINQ</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('JavaScript',this)">JavaScript</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('jQuery',this)">jQuery</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Bootstrap',this)">Bootstrap</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Postman',this)">Postman</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Swagger',this)">Swagger</button>
+   <button class="tech-bubble" onclick="selectGlobalTech('Azure DevOps',this)">Azure DevOps</button>
+  </div>
+  <div class="tech-output" id="globalTechOutput"></div>
+ </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="section" id="experience">
-<div class="container">
-
-  <div class="section-head reveal">
-    <div class="eyebrow">PROFESSIONAL JOURNEY</div>
-    <h2>My career <span class="gradient">experience.</span></h2>
-    <p>Professional experience across software development, telecom applications and backend solutions.</p>
+<section class="section section-alt" id="experience">
+ <div class="container experience-wrap">
+  <div class="section-heading">
+   <span class="eyebrow">03 / CAREER JOURNEY</span>
+   <h2>Professional Experience</h2>
+   <p>My journey from internship to software development.</p>
   </div>
 
-  <div class="timeline">
+  <div class="experience-timeline">
 
-    <div class="timeline-item reveal">
-      <div class="timeline-card">
-        <div class="timeline-top">
-          <h3>Software Developer / .NET Developer</h3>
-          <time>PREVIOUS EXPERIENCE</time>
-        </div>
-        <div class="company">ENK Technologies Pvt. Ltd.</div>
-        <p>
-          Contributed to multiple professional projects, including
-          global and telecom-based applications.
-        </p>
-        <ul>
-          <li>Worked on Global Project and GS POSA Project.</li>
-          <li>Contributed to telecom application development and backend workflows.</li>
-          <li>Worked with C#, .NET technologies and SQL Server.</li>
-          <li>Handled application maintenance, debugging and database operations.</li>
-        </ul>
-      </div>
+   <!-- Associate role appears first -->
+   <article class="experience-card">
+    <span class="experience-dot"></span>
+    <span class="experience-date">AUG 2024 — OCT 2026</span>
+    <h3>Associate Software Developer</h3>
+    <h4>ENK Technologies Pvt. Ltd.</h4>
+    <p>
+     Worked on enterprise applications and backend development,
+     contributing to REST API integration, SQL Server database operations,
+     stored procedures, application maintenance, debugging and production
+     issue resolution.
+    </p>
+    <div class="tech-cloud">
+     <button class="tech-bubble" onclick="showExperienceTech('C#',this)">C#</button>
+     <button class="tech-bubble" onclick="showExperienceTech('ASP.NET Core',this)">ASP.NET Core</button>
+     <button class="tech-bubble" onclick="showExperienceTech('.NET',this)">.NET</button>
+     <button class="tech-bubble" onclick="showExperienceTech('Web API',this)">Web API</button>
+     <button class="tech-bubble" onclick="showExperienceTech('SQL Server',this)">SQL Server</button>
+     <button class="tech-bubble" onclick="showExperienceTech('Entity Framework',this)">Entity Framework</button>
+     <button class="tech-bubble" onclick="showExperienceTech('LINQ',this)">LINQ</button>
     </div>
+    <div class="tech-output"></div>
+   </article>
 
-    <div class="timeline-item reveal">
-      <div class="timeline-card">
-        <div class="timeline-top">
-          <h3>Software Intern</h3>
-          <time>MAR 2024 — JUL 2024</time>
-        </div>
-        <div class="company">Virtuzo Infosystems Pvt. Ltd.</div>
-        <p>
-          Gained practical experience in .NET development and
-          database-driven application development.
-        </p>
-        <ul>
-          <li>Worked with ASP.NET, Web Forms, Web API and .NET Core.</li>
-          <li>Contributed to application support, bug fixes and maintenance.</li>
-          <li>Worked with Microsoft SQL Server and application workflows.</li>
-        </ul>
-      </div>
+   <!-- Internship appears second -->
+   <article class="experience-card">
+    <span class="experience-dot"></span>
+    <span class="experience-date">MAR 2024 — JUL 2024</span>
+    <h3>Software Intern</h3>
+    <h4>Virtuzo Infosystems Pvt. Ltd.</h4>
+    <p>
+     Started my professional journey by contributing to .NET-based
+     applications, working with ASP.NET Web Forms, Web API, SQL Server,
+     bug fixing, application maintenance and technical support.
+    </p>
+    <div class="tech-cloud">
+     <button class="tech-bubble" onclick="showExperienceTech('C#',this)">C#</button>
+     <button class="tech-bubble" onclick="showExperienceTech('ASP.NET Web Forms',this)">ASP.NET Web Forms</button>
+     <button class="tech-bubble" onclick="showExperienceTech('SQL Server',this)">SQL Server</button>
+     <button class="tech-bubble" onclick="showExperienceTech('Web API',this)">Web API</button>
+     <button class="tech-bubble" onclick="showExperienceTech('JavaScript',this)">JavaScript</button>
     </div>
+    <div class="tech-output"></div>
+   </article>
 
   </div>
-</div>
+ </div>
 </section>
 
-<!-- PROJECTS -->
 <section class="section" id="projects">
-<div class="container">
-
-  <div class="section-head reveal">
-    <div class="eyebrow">PROJECT EXPERIENCE</div>
-    <h2>Projects & <span class="gradient">contributions.</span></h2>
-    <p>
-      Hands-on experience contributing to 10+ projects across
-      telecom, global business applications, backend development
-      and database-driven solutions.
-    </p>
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">04 / SELECTED WORK</span>
+   <h2>Projects & Contributions</h2>
+   <p>Experience across business applications and software solutions.</p>
   </div>
 
-  <div class="projects-grid">
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">01</div>
-        <span class="project-type">GLOBAL PROJECT</span>
-      </div>
-      <h3>Global Business Application</h3>
-      <p>
-        Contributed to a global application, working on backend
-        functionality, business workflows, database operations
-        and application maintenance.
-      </p>
-      <div class="tags">
-        <span class="tag">C#</span>
-        <span class="tag">ASP.NET</span>
-        <span class="tag">SQL Server</span>
-        <span class="tag">Web API</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">02</div>
-        <span class="project-type">TELECOM PROJECT</span>
-      </div>
-      <h3>GS POSA Project</h3>
-      <p>
-        Worked on telecom-focused application modules,
-        supporting backend processes, data handling
-        and business-specific functionality.
-      </p>
-      <div class="tags">
-        <span class="tag">C#</span>
-        <span class="tag">.NET</span>
-        <span class="tag">SQL Server</span>
-        <span class="tag">Backend</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">03</div>
-        <span class="project-type">TELECOM PROJECT</span>
-      </div>
-      <h3>Colt Wireless Project</h3>
-      <p>
-        Contributed to telecom application workflows,
-        backend functionality and database-driven
-        business operations.
-      </p>
-      <div class="tags">
-        <span class="tag">ASP.NET</span>
-        <span class="tag">C#</span>
-        <span class="tag">SQL Server</span>
-        <span class="tag">Web Applications</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">04</div>
-        <span class="project-type">TELECOM DOMAIN</span>
-      </div>
-      <h3>Enk Utel Project</h3>
-      <p>
-        Worked on telecom-related business applications
-        involving application workflows, backend operations
-        and data processing.
-      </p>
-      <div class="tags">
-        <span class="tag">.NET</span>
-        <span class="tag">C#</span>
-        <span class="tag">SQL Server</span>
-        <span class="tag">Application Support</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">05</div>
-        <span class="project-type">API DEVELOPMENT</span>
-      </div>
-      <h3>REST API Integration</h3>
-      <p>
-        Worked with API integrations, request and response
-        handling, JSON serialization and backend
-        service communication.
-      </p>
-      <div class="tags">
-        <span class="tag">ASP.NET Core</span>
-        <span class="tag">REST API</span>
-        <span class="tag">JSON</span>
-        <span class="tag">C#</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">06</div>
-        <span class="project-type">DATABASE DEVELOPMENT</span>
-      </div>
-      <h3>Commission & Reconciliation</h3>
-      <p>
-        Contributed to business workflows involving
-        commission-related data processing, reconciliation
-        and database operations.
-      </p>
-      <div class="tags">
-        <span class="tag">SQL Server</span>
-        <span class="tag">Stored Procedures</span>
-        <span class="tag">T-SQL</span>
-        <span class="tag">C#</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">07</div>
-        <span class="project-type">WEB APPLICATION</span>
-      </div>
-      <h3>SIM Activation Platforms</h3>
-      <p>
-        Experience with telecom business applications
-        involving SIM activation workflows, user operations
-        and backend data processing.
-      </p>
-      <div class="tags">
-        <span class="tag">ASP.NET</span>
-        <span class="tag">Web Forms</span>
-        <span class="tag">SQL Server</span>
-        <span class="tag">JavaScript</span>
-      </div>
-    </article>
-
-    <article class="project-card reveal">
-      <div class="project-top">
-        <div class="project-symbol">08</div>
-        <span class="project-type">APPLICATION SUPPORT</span>
-      </div>
-      <h3>Business Application Maintenance</h3>
-      <p>
-        Worked on application maintenance, troubleshooting,
-        issue resolution and enhancements across
-        business application modules.
-      </p>
-      <div class="tags">
-        <span class="tag">C#</span>
-        <span class="tag">ASP.NET</span>
-        <span class="tag">SQL Server</span>
-        <span class="tag">Debugging</span>
-      </div>
-    </article>
-
+  <div class="project-grid">
+   <article class="project-card">
+    <span class="project-number">PROJECT 01</span>
+    <h3>Colt Wireless</h3>
+    <p>Worked on telecom application workflows, backend functionality, API integration and database operations.</p>
+    <div class="project-tags"><span>C#</span><span>.NET</span><span>SQL Server</span><span>Web API</span></div>
+   </article>
+   <article class="project-card">
+    <span class="project-number">PROJECT 02</span>
+    <h3>ENK Utel</h3>
+    <p>Contributed to telecom-related application features, data handling and application support.</p>
+    <div class="project-tags"><span>ASP.NET</span><span>SQL Server</span><span>Backend</span></div>
+   </article>
+   <article class="project-card">
+    <span class="project-number">PROJECT 03</span>
+    <h3>Global Project</h3>
+    <p>Worked on application development tasks, database functionality, integrations and maintenance.</p>
+    <div class="project-tags"><span>C#</span><span>Web API</span><span>SQL</span></div>
+   </article>
+   <article class="project-card">
+    <span class="project-number">PROJECT 04</span>
+    <h3>GS POSA</h3>
+    <p>Contributed to software functionality, application workflows and database-related development.</p>
+    <div class="project-tags"><span>.NET</span><span>SQL Server</span><span>Development</span></div>
+   </article>
+   <article class="project-card">
+    <span class="project-number">PROJECT 05</span>
+    <h3>SIM Activation Platforms</h3>
+    <p>Experience with telecom application workflows related to SIM activation and business operations.</p>
+    <div class="project-tags"><span>ASP.NET</span><span>Web Forms</span><span>SQL</span></div>
+   </article>
+   <article class="project-card">
+    <span class="project-number">PROJECT 06</span>
+    <h3>Commission & Reconciliation</h3>
+    <p>Worked on business data processing and reconciliation-related application functionality.</p>
+    <div class="project-tags"><span>C#</span><span>SQL Server</span><span>Stored Procedures</span></div>
+   </article>
   </div>
 
-  <div class="project-count reveal">
-    <strong>10+</strong>
-    <div>
-      <h3>Projects Worked On</h3>
-      <p>
-        Professional project contributions across telecom,
-        global applications, API integrations and
-        database-driven software solutions.
-      </p>
-    </div>
-  </div>
-
-</div>
+  <p class="project-note">
+   10+ project contributions across enterprise applications, telecom
+   platforms, Web Forms applications, APIs and backend development.
+  </p>
+ </div>
 </section>
 
-<!-- CONTINUOUS LEARNING -->
-<section class="section">
-<div class="container">
-  <div class="learning-panel reveal">
-    <div>
-      <div class="eyebrow">CONTINUOUS LEARNING</div>
-      <h3>Always learning. <span class="gradient">Always building.</span></h3>
-      <p>
-        Exploring AI-assisted development tools and modern software
-        practices to improve productivity and problem-solving.
-        My core focus remains .NET development and backend engineering.
-      </p>
-    </div>
-    <div class="learning-chip">.NET + AI EXPLORATION ✦</div>
+<section class="section section-alt" id="education">
+ <div class="container">
+  <div class="section-heading">
+   <span class="eyebrow">05 / EDUCATION</span>
+   <h2>Academic Background</h2>
+   <p>My educational foundation.</p>
   </div>
-</div>
-</section>
-
-<!-- EDUCATION -->
-<section class="section" id="education">
-<div class="container">
-
-  <div class="section-head reveal">
-    <div class="eyebrow">EDUCATION</div>
-    <h2>Academic <span class="gradient">background.</span></h2>
-  </div>
-
-  <div class="edu-card reveal">
+  <div class="education-grid">
+   <div class="education-card">
     <h3>Master of Computer Applications (MCA)</h3>
-    <p>Postgraduate Education</p>
-  </div>
-
-  <div class="edu-card reveal">
+    <p>Postgraduate education in computer applications.</p>
+   </div>
+   <div class="education-card">
     <h3>Bachelor of Computer Applications (BCA)</h3>
-    <p>Undergraduate Education · 89.9%</p>
+    <p>Undergraduate degree in computer applications.</p>
+    <strong>89.9%</strong>
+   </div>
   </div>
-
-</div>
+ </div>
 </section>
 
-<!-- CONTACT -->
 <section class="section" id="contact">
-<div class="container">
-
-  <div class="contact-box reveal">
-    <div class="eyebrow">LET'S CONNECT</div>
-
-    <h2>Have an opportunity?<br><span class="gradient">Let's talk.</span></h2>
-
-    <p>
-      Interested in discussing .NET development opportunities,
-      software projects or professional collaboration?
-      Feel free to connect with me.
-    </p>
-
-    <a class="btn btn-primary" href="mailto:radhajha1172@gmail.com">
-      ✉ Get In Touch
-    </a>
-
-    <div class="contact-links">
-      <a href="mailto:radhajha1172@gmail.com">EMAIL ↗</a>
-      <a href="https://linkedin.com/in/radha-kumari-339631211" target="_blank" rel="noopener">LINKEDIN ↗</a>
-      <a href="https://github.com/radhaR15" target="_blank" rel="noopener">GITHUB ↗</a>
-    </div>
+ <div class="container">
+  <div class="contact-panel">
+   <div>
+    <span class="eyebrow">06 / GET IN TOUCH</span>
+    <h2>Let's Build Something.</h2>
+    <p>Open to opportunities in .NET development and software engineering.</p>
+   </div>
+   <div class="contact-links">
+    <a href="mailto:radhajha1172@gmail.com">✉ radhajha1172@gmail.com</a>
+    <a href="https://linkedin.com/in/radha-kumari-339631211" target="_blank" rel="noopener">↗ LinkedIn Profile</a>
+    <a href="https://github.com/radhaR15" target="_blank" rel="noopener">↗ GitHub Profile</a>
+   </div>
   </div>
-
-</div>
+ </div>
 </section>
-
 </main>
 
-<footer>
-<div class="container footer-inner">
-  <span>© 2026 RADHA KUMARI · ALL RIGHTS RESERVED.</span>
-  <span>C# · ASP.NET CORE · SQL SERVER</span>
-  <a href="#home">BACK TO TOP ↑</a>
-</div>
+<footer class="footer">
+ <div class="container footer-inner">
+  <span>© 2026 Radha Kumari. All rights reserved.</span>
+  <span>Designed & Developed with C# mindset and creativity.</span>
+ </div>
 </footer>
 
 <script>
-// DARK / LIGHT THEME
-const root = document.documentElement;
-const themeButton = document.getElementById("themeToggle");
+// Theme switcher
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('radha-portfolio-theme');
 
-const savedTheme = localStorage.getItem("radha-theme");
-if(savedTheme){
-  root.setAttribute("data-theme",savedTheme);
+if(savedTheme === 'light'){
+ document.body.classList.add('light');
+ themeToggle.textContent = '☾';
 }
 
-function updateThemeButton(){
-  const dark = root.getAttribute("data-theme") === "dark";
-  themeButton.textContent = dark ? "☼" : "☾";
-  themeButton.setAttribute(
-    "aria-label",
-    dark ? "Switch to light theme" : "Switch to dark theme"
-  );
+themeToggle.addEventListener('click',()=>{
+ document.body.classList.toggle('light');
+ const isLight = document.body.classList.contains('light');
+ themeToggle.textContent = isLight ? '☾' : '☀';
+ localStorage.setItem('radha-portfolio-theme',isLight ? 'light' : 'dark');
+});
+
+// Mobile navigation
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click',()=>{
+ navLinks.classList.toggle('open');
+ menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  menuToggle.textContent = '☰';
+ });
+});
+
+// Clickable global technology bubbles
+function selectGlobalTech(name,button){
+ document.querySelectorAll('#globalTech .tech-bubble').forEach(item=>{
+  item.classList.remove('active');
+ });
+ button.classList.add('active');
+
+ const output = document.getElementById('globalTechOutput');
+ output.textContent = 'Selected technology: ' + name;
+ output.classList.add('show');
 }
-updateThemeButton();
 
-themeButton.addEventListener("click",()=>{
-  const nextTheme =
-    root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+// Clickable experience technology bubbles
+function showExperienceTech(name,button){
+ const card = button.closest('.experience-card');
+ const output = card.querySelector('.tech-output');
 
-  root.setAttribute("data-theme",nextTheme);
-  localStorage.setItem("radha-theme",nextTheme);
-  updateThemeButton();
-});
+ card.querySelectorAll('.tech-bubble').forEach(item=>{
+  item.classList.remove('active');
+ });
+ button.classList.add('active');
 
-// MOBILE MENU
-const menuButton = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuButton.addEventListener("click",()=>{
-  navLinks.classList.toggle("open");
-  menuButton.textContent =
-    navLinks.classList.contains("open") ? "✕" : "☰";
-});
-
-navLinks.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    navLinks.classList.remove("open");
-    menuButton.textContent = "☰";
-  });
-});
-
-// SCROLL REVEAL
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-},{threshold:0.12});
-
-document.querySelectorAll(".reveal").forEach(element=>{
-  observer.observe(element);
-});
+ output.textContent = 'Technology: ' + name;
+ output.classList.add('show');
+}
 </script>
-
 </body>
 </html>
