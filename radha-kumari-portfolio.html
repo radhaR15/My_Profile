@@ -57,22 +57,16 @@ a {
     text-decoration: none;
 }
 
-button {
-    font: inherit;
-}
+button { font: inherit; }
 
 .container {
     width: min(1120px, 90%);
     margin: auto;
 }
 
-.section {
-    padding: 100px 0;
-}
+.section { padding: 100px 0; }
 
-.section-heading {
-    margin-bottom: 42px;
-}
+.section-heading { margin-bottom: 42px; }
 
 .eyebrow {
     color: var(--accent);
@@ -94,7 +88,7 @@ button {
     margin-top: 8px;
 }
 
-/* NAVBAR */
+/* NAVIGATION */
 
 header {
     position: fixed;
@@ -121,14 +115,12 @@ header {
     letter-spacing: -1px;
 }
 
-.logo span {
-    color: var(--accent);
-}
+.logo span { color: var(--accent); }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 27px;
+    gap: 25px;
     list-style: none;
 }
 
@@ -139,9 +131,7 @@ header {
     transition: .2s;
 }
 
-.nav-links a:hover {
-    color: var(--accent);
-}
+.nav-links a:hover { color: var(--accent); }
 
 .nav-actions {
     display: flex;
@@ -159,9 +149,7 @@ header {
     cursor: pointer;
 }
 
-.menu-btn {
-    display: none;
-}
+.menu-btn { display: none; }
 
 /* HERO */
 
@@ -225,9 +213,7 @@ header {
     margin-bottom: 15px;
 }
 
-.hero h1 span {
-    color: var(--accent);
-}
+.hero h1 span { color: var(--accent); }
 
 .hero h3 {
     font-size: clamp(17px, 2vw, 22px);
@@ -392,9 +378,7 @@ header {
     line-height: 2;
 }
 
-.about-text p + p {
-    margin-top: 15px;
-}
+.about-text p + p { margin-top: 15px; }
 
 .about-card {
     background: var(--surface);
@@ -492,9 +476,7 @@ header {
     padding: 0 0 42px 20px;
 }
 
-.timeline-item:last-child {
-    padding-bottom: 0;
-}
+.timeline-item:last-child { padding-bottom: 0; }
 
 .timeline-item::before {
     content: "";
@@ -538,11 +520,28 @@ header {
     font-size: 13px;
 }
 
-.timeline-card li {
-    margin: 7px 0;
-}
+.timeline-card li { margin: 7px 0; }
 
 /* PROJECTS */
+
+.project-category {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    margin: 38px 0 12px;
+    color: var(--text);
+}
+
+.project-category i {
+    color: var(--accent);
+    margin-right: 9px;
+}
+
+.project-intro {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+    max-width: 760px;
+}
 
 .projects-grid {
     display: grid;
@@ -688,11 +687,9 @@ footer {
     font-size: 12px;
 }
 
-footer span {
-    color: var(--accent);
-}
+footer span { color: var(--accent); }
 
-/* REVEAL */
+/* ANIMATIONS */
 
 .reveal {
     opacity: 0;
@@ -705,7 +702,7 @@ footer span {
     transform: translateY(0);
 }
 
-/* TINY LIGHT C# CURSOR */
+/* TINY C# CURSOR */
 
 #cursorTech {
     position: fixed;
@@ -725,9 +722,7 @@ footer span {
     text-shadow: 0 0 7px rgba(154,138,255,.25);
 }
 
-#cursorTech.visible {
-    opacity: 1;
-}
+#cursorTech.visible { opacity: 1; }
 
 @media (hover: none) {
     #cursorTech { display: none; }
@@ -746,19 +741,12 @@ footer span {
         transform: none;
     }
 
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
 }
 
 @media(max-width: 700px) {
-    .section {
-        padding: 75px 0;
-    }
+    .section { padding: 75px 0; }
 
     .nav-links {
         display: none;
@@ -774,33 +762,14 @@ footer span {
         gap: 18px;
     }
 
-    .nav-links.open {
-        display: flex;
-    }
+    .nav-links.open { display: flex; }
+    .menu-btn { display: block; }
+    .hero { padding-top: 125px; }
+    .hero h1 { letter-spacing: -2px; }
 
-    .menu-btn {
-        display: block;
-    }
-
-    .hero {
-        padding-top: 125px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .stats {
-        gap: 9px;
-    }
-
-    .stat-card {
-        padding: 13px;
-    }
-
-    .stat-card h3 {
-        font-size: 21px;
-    }
+    .stats { gap: 9px; }
+    .stat-card { padding: 13px; }
+    .stat-card h3 { font-size: 21px; }
 
     .skills-grid,
     .projects-grid,
@@ -808,9 +777,7 @@ footer span {
         grid-template-columns: 1fr;
     }
 
-    .contact-box {
-        padding: 35px 20px;
-    }
+    .contact-box { padding: 35px 20px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -871,10 +838,11 @@ footer span {
             <h3>Associate Software Developer | .NET Developer</h3>
 
             <p class="hero-description">
-                I build practical software solutions using C#, ASP.NET,
-                SQL Server and modern web technologies. I enjoy backend
-                development, database management, application maintenance
-                and solving real-world technical problems.
+                I am a .NET Developer with experience in telecom
+                application development across multiple networks.
+                My work includes ASP.NET Web Forms applications,
+                API-based telecom services, C#, SQL Server,
+                backend development and database management.
             </p>
 
             <div class="hero-buttons">
@@ -887,10 +855,10 @@ footer span {
             </div>
 
             <div class="social-links">
-                <a href="https://github.com/radhaR15" target="_blank" aria-label="GitHub">
+                <a href="https://github.com/radhaR15" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://linkedin.com/in/radha-kumari-339631211" target="_blank" aria-label="LinkedIn">
+                <a href="https://linkedin.com/in/radha-kumari-339631211" target="_blank" rel="noopener" aria-label="LinkedIn">
                     <i class="fab fa-linkedin-in"></i>
                 </a>
                 <a href="mailto:radhajha1172@gmail.com" aria-label="Email">
@@ -914,7 +882,7 @@ footer span {
                     <div>{</div>
                     <div>&nbsp;&nbsp;<span class="purple">public string</span> Name = <span class="green">"Radha Kumari"</span>;</div>
                     <div>&nbsp;&nbsp;<span class="purple">public string</span> Role = <span class="green">".NET Developer"</span>;</div>
-                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Language = <span class="green">"C#"</span>;</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Domain = <span class="green">"Telecom"</span>;</div>
                     <div>&nbsp;&nbsp;<span class="purple">public string</span> Database = <span class="green">"SQL Server"</span>;</div>
                     <div>&nbsp;&nbsp;<span class="purple">public string</span> Framework = <span class="green">"ASP.NET"</span>;</div>
                     <div>&nbsp;</div>
@@ -942,12 +910,12 @@ footer span {
             <p>Project Contributions</p>
         </div>
         <div class="stat-card">
-            <h3>6–7</h3>
-            <p>Web Forms Projects</p>
+            <h3>5+</h3>
+            <p>Telecom Web Applications</p>
         </div>
         <div class="stat-card">
-            <h3>C#</h3>
-            <p>Core Development Skill</p>
+            <h3>API</h3>
+            <p>Telecom Service Integration</p>
         </div>
     </div>
 
@@ -960,7 +928,7 @@ footer span {
 
     <div class="section-heading reveal">
         <div class="eyebrow">01 / About Me</div>
-        <h2>Turning ideas into solutions.</h2>
+        <h2>Building solutions for telecom.</h2>
         <p>A little introduction about my professional journey.</p>
     </div>
 
@@ -968,23 +936,33 @@ footer span {
 
         <div class="about-text reveal">
             <p>
-                I am a .NET Developer with professional experience in
-                software development, application maintenance and
-                database-driven web applications.
+                I am a .NET Developer with professional experience
+                in telecom application development, backend programming,
+                database-driven applications and API integration.
             </p>
 
             <p>
-                My technical experience includes C#, ASP.NET Web Forms,
-                ASP.NET Core, MVC, Web API, SQL Server, Entity Framework
-                and JavaScript. I have worked on multiple web application
-                projects and contributed to development, debugging,
-                support and database-related tasks.
+                I have worked on multiple ASP.NET Web Forms telecom
+                applications supporting different network workflows
+                such as SIM activation, recharge, SIM swap and Wi-Fi services.
             </p>
 
             <p>
-                I believe in writing maintainable code, understanding
-                business requirements and continuously improving my
-                technical skills.
+                I have also worked on API-based telecom applications
+                and services, including UTEL, Colt Wireless and
+                Telecom Central recharge integration.
+            </p>
+
+            <p>
+                My technical experience includes C#, ASP.NET Core,
+                ASP.NET Web Forms, Web API, SQL Server, Stored Procedures,
+                Entity Framework, LINQ, JavaScript and jQuery.
+            </p>
+
+            <p>
+                I focus on writing maintainable code, understanding
+                business requirements, debugging issues and delivering
+                reliable software solutions.
             </p>
         </div>
 
@@ -1002,8 +980,18 @@ footer span {
             </div>
 
             <div class="detail">
+                <i class="fas fa-network-wired"></i>
+                <span>Telecom Domain</span>
+            </div>
+
+            <div class="detail">
                 <i class="fas fa-code"></i>
-                <span>C# / ASP.NET / SQL Server</span>
+                <span>C# / ASP.NET / Web API</span>
+            </div>
+
+            <div class="detail">
+                <i class="fas fa-database"></i>
+                <span>Microsoft SQL Server</span>
             </div>
 
             <div class="detail">
@@ -1028,7 +1016,7 @@ footer span {
     <div class="section-heading reveal">
         <div class="eyebrow">02 / Technical Skills</div>
         <h2>My technology stack.</h2>
-        <p>Tools and technologies I work with.</p>
+        <p>Technologies and tools used in my development work.</p>
     </div>
 
     <div class="skills-grid">
@@ -1041,7 +1029,7 @@ footer span {
 
         <div class="skill-card reveal">
             <div class="skill-icon"><i class="fas fa-database"></i></div>
-            <h3>Database</h3>
+            <h3>Database Development</h3>
             <p>Microsoft SQL Server, Stored Procedures, Joins, Database Design, Query Optimization and CRUD.</p>
         </div>
 
@@ -1058,15 +1046,15 @@ footer span {
         </div>
 
         <div class="skill-card reveal">
-            <div class="skill-icon"><i class="fas fa-vial"></i></div>
-            <h3>API & Testing Tools</h3>
-            <p>REST APIs, API Integration, Postman, Swagger and API debugging.</p>
+            <div class="skill-icon"><i class="fas fa-plug"></i></div>
+            <h3>API Development & Integration</h3>
+            <p>REST APIs, ASP.NET Core Web API, API Integration, Postman and Swagger.</p>
         </div>
 
         <div class="skill-card reveal">
             <div class="skill-icon"><i class="fas fa-tools"></i></div>
             <h3>Tools & Support</h3>
-            <p>Visual Studio, VS Code, Azure DevOps, Git, Excel, Production Support and Debugging.</p>
+            <p>Visual Studio, VS Code, Azure DevOps, Git, Excel, Debugging and Production Support.</p>
         </div>
 
     </div>
@@ -1114,18 +1102,22 @@ footer span {
                 <div class="company">ENK Technologies Pvt. Ltd.</div>
 
                 <ul>
-                    <li>Worked on C# and ASP.NET-based web application development.</li>
-                    <li>Developed and maintained database-driven applications using Microsoft SQL Server.</li>
-                    <li>Worked with SQL queries, Stored Procedures, debugging and application enhancements.</li>
-                    <li>Contributed to application maintenance, issue resolution and production support.</li>
-                    <li>Worked with frontend technologies including JavaScript, jQuery, HTML, CSS and Bootstrap.</li>
+                    <li>Developed and maintained telecom applications using C# and ASP.NET technologies.</li>
+                    <li>Worked on multiple ASP.NET Web Forms applications supporting different telecom networks.</li>
+                    <li>Contributed to SIM activation, recharge, SIM swap and Wi-Fi-related application workflows.</li>
+                    <li>Worked on API-based telecom applications and service integrations.</li>
+                    <li>Worked on Telecom Central recharge integration, UTEL and Colt Wireless applications.</li>
+                    <li>Developed backend functionality and handled database operations using SQL Server and Stored Procedures.</li>
+                    <li>Performed debugging, issue resolution, application enhancements and maintenance.</li>
                 </ul>
 
                 <div class="project-tags">
                     <span>C#</span>
-                    <span>ASP.NET</span>
+                    <span>ASP.NET Web Forms</span>
+                    <span>ASP.NET Core</span>
+                    <span>REST APIs</span>
                     <span>SQL Server</span>
-                    <span>JavaScript</span>
+                    <span>Telecom</span>
                 </div>
             </div>
         </div>
@@ -1161,42 +1153,85 @@ footer span {
 <div class="container">
 
     <div class="section-heading reveal">
-        <div class="eyebrow">04 / Projects</div>
-        <h2>Selected project work.</h2>
-        <p>Web application projects and development experience.</p>
+        <div class="eyebrow">04 / Telecom Domain Projects</div>
+        <h2>Telecom Applications & Services.</h2>
+        <p>
+            Experience across multiple telecom networks, Web Forms platforms
+            and API-based telecom services.
+        </p>
     </div>
+
+    <!-- WEB FORMS -->
+    <h3 class="project-category reveal">
+        <i class="fas fa-window-maximize"></i>
+        ASP.NET Web Forms – Telecom Platforms
+    </h3>
+
+    <p class="project-intro reveal">
+        Multiple telecom network applications covering SIM activation,
+        recharge, SIM swap and Wi-Fi-related workflows.
+    </p>
 
     <div class="projects-grid">
 
         <div class="project-card reveal">
             <div class="project-top">
-                <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
+                <div class="project-icon"><i class="fas fa-sim-card"></i></div>
                 <span class="project-type">WEB FORMS</span>
             </div>
-            <h3>ENK</h3>
+            <h3>ENK Wireless</h3>
             <p>
-                Worked on an ASP.NET Web Forms-based application,
-                contributing to C# development, SQL Server database
-                operations, maintenance and issue resolution.
+                Worked on a telecom wireless application supporting
+                multiple network workflows, including SIM activation,
+                recharge, SIM swap and Wi-Fi-related services.
+                Contributed to C# development, SQL Server operations,
+                application functionality and maintenance.
             </p>
             <div class="project-tags">
-                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+                <span>C#</span>
+                <span>ASP.NET Web Forms</span>
+                <span>SQL Server</span>
+                <span>Telecom</span>
+                <span>Wireless</span>
             </div>
         </div>
 
         <div class="project-card reveal">
             <div class="project-top">
-                <div class="project-icon"><i class="fas fa-building"></i></div>
+                <div class="project-icon"><i class="fas fa-network-wired"></i></div>
                 <span class="project-type">WEB FORMS</span>
             </div>
-            <h3>BNK</h3>
+            <h3>BNK corp</h3>
             <p>
-                Contributed to an ASP.NET Web Forms project involving
-                application development, database-related work and
-                ongoing maintenance.
+                Telecom application development and maintenance
+                involving multiple network-related workflows,
+                including activation, recharge, SIM swap and
+                Wi-Fi services.
             </p>
             <div class="project-tags">
-                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+                <span>C#</span>
+                <span>ASP.NET Web Forms</span>
+                <span>SQL Server</span>
+                <span>Telecom</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-mobile-screen"></i></div>
+                <span class="project-type">WEB FORMS</span>
+            </div>
+            <h3>EAHA solution</h3>
+            <p>
+                Worked on a telecom-based web application with
+                network-related service workflows, application
+                functionality, database operations and maintenance.
+            </p>
+            <div class="project-tags">
+                <span>C#</span>
+                <span>ASP.NET Web Forms</span>
+                <span>SQL Server</span>
+                <span>Telecom</span>
             </div>
         </div>
 
@@ -1207,12 +1242,15 @@ footer span {
             </div>
             <h3>GLOBAL</h3>
             <p>
-                Worked on an ASP.NET Web Forms-based web application,
-                supporting development tasks, SQL operations and
-                application-level improvements.
+                Contributed to telecom application development,
+                supporting network-related workflows, C# server-side
+                functionality, SQL operations and application support.
             </p>
             <div class="project-tags">
-                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+                <span>C#</span>
+                <span>ASP.NET Web Forms</span>
+                <span>SQL Server</span>
+                <span>Telecom</span>
             </div>
         </div>
 
@@ -1221,18 +1259,114 @@ footer span {
                 <div class="project-icon"><i class="fas fa-server"></i></div>
                 <span class="project-type">WEB FORMS</span>
             </div>
-            <h3>GS</h3>
+            <h3>GS wireless</h3>
             <p>
-                Contributed to an ASP.NET Web Forms project with
-                C# development, database interaction, debugging
-                and application support.
+                Worked on telecom web application functionality,
+                database-driven operations, C# development,
+                debugging and application maintenance.
             </p>
             <div class="project-tags">
-                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+                <span>C#</span>
+                <span>ASP.NET Web Forms</span>
+                <span>SQL Server</span>
+                <span>Telecom</span>
             </div>
         </div>
 
     </div>
+
+    <!-- API BASED TELECOM -->
+    <h3 class="project-category reveal">
+        <i class="fas fa-plug"></i>
+        API-Based Telecom Applications & Services
+    </h3>
+
+    <p class="project-intro reveal">
+        Backend development and integration of telecom services
+        through API-based application architecture.
+    </p>
+
+    <div class="projects-grid">
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-tower-cell"></i></div>
+                <span class="project-type">API BASED</span>
+            </div>
+            <h3>SBTelecom </h3>
+            <p>
+                Worked on API-based telecom service applications,
+                contributing to backend functionality, API communication,
+                data processing and SQL Server operations.
+            </p>
+            <div class="project-tags">
+                <span>C#</span>
+                <span>ASP.NET Core</span>
+                <span>REST APIs</span>
+                <span>SQL Server</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-sim-card"></i></div>
+                <span class="project-type">API BASED</span>
+            </div>
+            <h3>UTEL</h3>
+            <p>
+                Worked on an API-based telecom application,
+                contributing to backend development, service
+                integration, data handling and application support.
+            </p>
+            <div class="project-tags">
+                <span>C#</span>
+                <span>ASP.NET Core</span>
+                <span>REST APIs</span>
+                <span>SQL Server</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-wifi"></i></div>
+                <span class="project-type">API BASED</span>
+            </div>
+            <h3>Colt Wireless</h3>
+            <p>
+                Worked on a wireless telecom application using
+                API-based integration, backend functionality,
+                data handling and application support.
+            </p>
+            <div class="project-tags">
+                <span>C#</span>
+                <span>ASP.NET Core</span>
+                <span>REST APIs</span>
+                <span>SQL Server</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+                <span class="project-type">API BASED</span>
+            </div>
+            <h3>Central</h3>
+            <p>
+                Worked on Telecom Central API integration specifically
+                for recharge functionality, including backend
+                communication, request and response handling,
+                and application-level integration.
+            </p>
+            <div class="project-tags">
+                <span>C#</span>
+                <span>ASP.NET Core</span>
+                <span>REST APIs</span>
+                <span>Recharge</span>
+            </div>
+        </div>
+
+    </div>
+
 </div>
 </section>
 
@@ -1276,8 +1410,8 @@ footer span {
 
         <p>
             I am interested in exploring software development
-            opportunities where I can contribute my .NET skills
-            and continue growing as a developer.
+            opportunities where I can contribute my .NET skills,
+            telecom domain experience and backend development knowledge.
         </p>
 
         <div class="contact-links">
@@ -1286,12 +1420,12 @@ footer span {
             </a>
 
             <a href="https://linkedin.com/in/radha-kumari-339631211"
-               target="_blank" class="btn btn-secondary">
+               target="_blank" rel="noopener" class="btn btn-secondary">
                 <i class="fab fa-linkedin"></i> LinkedIn
             </a>
 
             <a href="https://github.com/radhaR15"
-               target="_blank" class="btn btn-secondary">
+               target="_blank" rel="noopener" class="btn btn-secondary">
                 <i class="fab fa-github"></i> GitHub
             </a>
         </div>
@@ -1305,7 +1439,7 @@ footer span {
 <footer>
     <div class="container">
         Designed & Developed by <span>Radha Kumari</span>
-        · Built with C# mindset and creativity.
+        · .NET Developer | Telecom Domain
     </div>
 </footer>
 
@@ -1316,9 +1450,11 @@ const themeIcon = themeToggle.querySelector('i');
 
 function applyTheme(theme) {
     document.body.classList.toggle('light', theme === 'light');
+
     themeIcon.className = theme === 'light'
         ? 'fas fa-moon'
         : 'fas fa-sun';
+
     localStorage.setItem('portfolio-theme', theme);
 }
 
@@ -1329,6 +1465,7 @@ themeToggle.addEventListener('click', () => {
     const newTheme = document.body.classList.contains('light')
         ? 'dark'
         : 'light';
+
     applyTheme(newTheme);
 });
 
@@ -1338,6 +1475,7 @@ const navLinks = document.getElementById('navLinks');
 
 menuToggle.addEventListener('click', () => {
     navLinks.classList.toggle('open');
+
     menuToggle.innerHTML = navLinks.classList.contains('open')
         ? '<i class="fas fa-times"></i>'
         : '<i class="fas fa-bars"></i>';
@@ -1364,10 +1502,11 @@ document.querySelectorAll('.reveal').forEach(element => {
     observer.observe(element);
 });
 
-// TINY LIGHT C# MOUSE INDICATOR
+// SMALL C# MOUSE INDICATOR
 const cursorTech = document.getElementById('cursorTech');
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+
     document.addEventListener('mousemove', function(event) {
         cursorTech.style.left = event.clientX + 'px';
         cursorTech.style.top = event.clientY + 'px';
