@@ -6,610 +6,1389 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1020">
 <title>Radha Kumari | .NET Developer</title>
-<meta name="description" content="Radha Kumari - .NET Developer specializing in C#, ASP.NET Core, Web API and SQL Server.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
- --bg:#0b1020;
- --surface:#11182b;
- --card:#151e33;
- --text:#edf0fa;
- --muted:#9ba8c0;
- --border:rgba(160,175,210,.15);
- --accent:#9a8aff;
- --accent2:#56d6c4;
- --shadow:0 20px 55px rgba(0,0,0,.22);
- --nav:rgba(11,16,32,.88);
+    --bg: #0b1020;
+    --surface: #111a2e;
+    --surface2: #151f35;
+    --text: #edf1ff;
+    --muted: #9ba8c3;
+    --accent: #9b8cff;
+    --accent2: #67d5ff;
+    --border: rgba(255,255,255,.09);
+    --shadow: 0 18px 55px rgba(0,0,0,.22);
 }
+
 body.light {
- --bg:#f5f6fb;
- --surface:#fff;
- --card:#fff;
- --text:#182039;
- --muted:#65718a;
- --border:rgba(45,55,90,.13);
- --accent:#6958c7;
- --accent2:#159c91;
- --shadow:0 15px 40px rgba(35,45,85,.08);
- --nav:rgba(245,246,251,.9);
+    --bg: #f5f6fc;
+    --surface: #ffffff;
+    --surface2: #edf0fa;
+    --text: #182139;
+    --muted: #64708a;
+    --accent: #6855d9;
+    --accent2: #168bb7;
+    --border: rgba(30,40,70,.12);
+    --shadow: 0 18px 45px rgba(30,40,70,.08);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
- background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;line-height:1.65;
- transition:background .25s,color .25s;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(1120px,calc(100% - 42px));margin:auto}
-.navbar{
- position:sticky;top:0;z-index:100;
- background:var(--nav);backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background .3s, color .3s;
 }
-.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:21px;font-weight:800;letter-spacing:-1px}
-.brand span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:27px}
-.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
-.nav-links a:hover{color:var(--accent)}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{
- width:39px;height:39px;border:1px solid var(--border);
- border-radius:11px;background:var(--card);color:var(--text);
- cursor:pointer;font-size:17px;
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
-.menu-btn{display:none}
-.hero{padding:105px 0 90px;position:relative;overflow:hidden}
-.hero::before{
- content:"";position:absolute;width:440px;height:440px;
- right:-120px;top:-120px;border-radius:50%;
- background:radial-gradient(circle,rgba(133,112,255,.15),transparent 70%);
- pointer-events:none;
+
+button {
+    font: inherit;
 }
-.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:65px;align-items:center}
-.availability{
- display:inline-flex;align-items:center;gap:9px;
- color:var(--accent2);font-size:12px;font-weight:700;
- border:1px solid var(--border);border-radius:30px;
- padding:7px 13px;margin-bottom:23px;
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
 }
-.green-dot{width:7px;height:7px;background:var(--accent2);border-radius:50%;box-shadow:0 0 12px var(--accent2)}
-.hero h1{font-size:clamp(42px,6vw,69px);line-height:1.12;letter-spacing:-3px;font-weight:800}
-.hero h1 .gradient{
- background:linear-gradient(100deg,var(--accent),var(--accent2));
- -webkit-background-clip:text;background-clip:text;color:transparent;
+
+.section {
+    padding: 100px 0;
 }
-.hero-subtitle{font-size:19px;color:var(--muted);margin:18px 0 14px;font-weight:600}
-.hero-description{max-width:610px;color:var(--muted);font-size:14px;line-height:1.9}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:29px}
-.btn{
- padding:12px 19px;border-radius:10px;font-size:13px;
- font-weight:700;border:1px solid var(--border);
- display:inline-flex;align-items:center;gap:9px;transition:.2s;
+
+.section-heading {
+    margin-bottom: 42px;
 }
-.btn-primary{background:var(--accent);color:white;border-color:var(--accent)}
-.btn-secondary{background:var(--card);color:var(--text)}
-.btn:hover{transform:translateY(-3px)}
-.hero-card{
- position:relative;background:var(--card);
- border:1px solid var(--border);border-radius:22px;
- padding:25px;box-shadow:var(--shadow);
+
+.eyebrow {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
-.terminal-top{display:flex;gap:7px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-.terminal-top i{width:9px;height:9px;border-radius:50%;background:#f17e86}
-.terminal-top i:nth-child(2){background:#e7bf62}
-.terminal-top i:nth-child(3){background:#5ac9a2}
-.code-line{font-family:"DM Mono",monospace;font-size:12px;margin:14px 0;color:var(--muted)}
-.code-key{color:var(--accent)}
-.code-string{color:var(--accent2)}
-.code-value{color:#e8c77b}
-.code-indent{padding-left:19px}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-.stat{padding:12px 8px;text-align:center;background:var(--surface);border-radius:12px}
-.stat strong{display:block;color:var(--accent);font-size:22px}
-.stat span{font-size:10px;color:var(--muted)}
-.section{padding:85px 0}
-.section-alt{background:var(--surface)}
-.section-heading{margin-bottom:40px}
-.eyebrow{font-family:"DM Mono",monospace;color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:600}
-.section-heading h2{font-size:clamp(29px,4vw,39px);letter-spacing:-1.5px;margin-top:9px}
-.section-heading p{color:var(--muted);font-size:14px;margin-top:8px}
-.about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:35px}
-.about-copy{color:var(--muted);font-size:14px;line-height:2}
-.about-copy p+p{margin-top:14px}
-.about-panel{padding:25px;background:var(--card);border:1px solid var(--border);border-radius:16px}
-.info-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
-.info-row:last-child{border:0}
-.info-row span{color:var(--muted)}
-.info-row strong{text-align:right}
-.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.skill-card{
- background:var(--card);border:1px solid var(--border);
- border-radius:15px;padding:22px;transition:.2s;
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 42px);
+    margin-top: 8px;
+    letter-spacing: -1.5px;
 }
-.skill-card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.skill-icon{font-size:23px;margin-bottom:12px}
-.skill-card h3{font-size:15px;margin-bottom:12px}
-.skill-card p{font-size:12px;color:var(--muted);line-height:1.9}
-.tech-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
-.tech-bubble{
- cursor:pointer;border:1px solid var(--border);
- background:var(--card);color:var(--muted);
- padding:9px 15px;border-radius:30px;font-size:12px;
- font-weight:700;transition:.2s;
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 8px;
 }
-.tech-bubble:hover,.tech-bubble.active{
- color:white;background:var(--accent);
- border-color:var(--accent);transform:translateY(-2px);
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
 }
-.tech-output{
- display:none;margin-top:18px;padding:14px 17px;
- border-left:3px solid var(--accent);border-radius:8px;
- background:rgba(140,120,230,.09);color:var(--text);
- font-size:13px;
+
+.navbar {
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-.tech-output.show{display:block}
-.experience-wrap{max-width:900px;margin:auto}
-.experience-timeline{position:relative;padding-left:35px}
-.experience-timeline::before{
- content:"";position:absolute;left:8px;top:12px;bottom:20px;
- width:2px;background:linear-gradient(var(--accent),var(--accent2));
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
 }
-.experience-card{
- position:relative;padding:27px 30px;margin-bottom:25px;
- border:1px solid var(--border);border-radius:17px;
- background:var(--card);box-shadow:var(--shadow);transition:.25s;
+
+.logo span {
+    color: var(--accent);
 }
-.experience-card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.experience-dot{
- position:absolute;left:-34px;top:31px;width:17px;height:17px;
- border-radius:50%;background:var(--accent);
- border:4px solid var(--bg);box-shadow:0 0 0 3px rgba(140,120,230,.2);
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
 }
-.experience-date{
- display:inline-block;color:var(--accent);
- background:rgba(140,120,230,.10);padding:7px 12px;
- border-radius:7px;font-family:"DM Mono",monospace;
- font-size:11px;font-weight:700;letter-spacing:1px;
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
 }
-.experience-card h3{font-size:21px;margin:16px 0 4px}
-.experience-card h4{font-size:14px;color:var(--accent);margin-bottom:13px}
-.experience-card p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:17px}
-.experience-card .tech-cloud{margin-top:0;gap:8px}
-.experience-card .tech-bubble{padding:7px 12px;font-size:11px}
-.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.project-card{
- background:var(--card);border:1px solid var(--border);
- border-radius:16px;padding:23px;transition:.2s;
+
+.nav-links a:hover {
+    color: var(--accent);
 }
-.project-card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.project-number{font-family:"DM Mono",monospace;color:var(--accent);font-size:11px}
-.project-card h3{font-size:17px;margin:12px 0 8px}
-.project-card p{font-size:13px;color:var(--muted);line-height:1.85}
-.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.project-tags span{font-size:10px;color:var(--accent2);background:rgba(86,214,196,.08);padding:5px 9px;border-radius:5px}
-.project-note{margin-top:23px;color:var(--muted);font-size:12px}
-.education-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.education-card{padding:22px;background:var(--card);border:1px solid var(--border);border-radius:14px}
-.education-card h3{font-size:16px}
-.education-card p{font-size:12px;color:var(--muted);margin-top:7px}
-.education-card strong{display:inline-block;color:var(--accent2);font-size:12px;margin-top:10px}
-.contact-panel{
- padding:38px;background:var(--card);border:1px solid var(--border);
- border-radius:20px;display:flex;align-items:center;
- justify-content:space-between;gap:25px;
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-.contact-panel h2{font-size:28px}
-.contact-panel p{font-size:13px;color:var(--muted);margin-top:9px}
-.contact-links{display:flex;flex-direction:column;gap:11px}
-.contact-links a{font-size:13px;color:var(--accent);font-weight:700}
-.footer{padding:28px 0;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px}
-@media(max-width:850px){
- .hero-grid{grid-template-columns:1fr;gap:35px}
- .hero-card{max-width:550px}
- .about-grid{grid-template-columns:1fr}
- .skill-grid{grid-template-columns:repeat(2,1fr)}
+
+.theme-btn, .menu-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    cursor: pointer;
 }
-@media(max-width:650px){
- .nav-links{
-  display:none;position:absolute;top:72px;left:0;right:0;
-  padding:20px;background:var(--surface);border-bottom:1px solid var(--border);
-  flex-direction:column;align-items:flex-start;gap:18px;
- }
- .nav-links.open{display:flex}
- .menu-btn{display:block}
- .hero{padding:75px 0 60px}
- .hero h1{letter-spacing:-2px}
- .section{padding:65px 0}
- .skill-grid,.project-grid,.education-grid{grid-template-columns:1fr}
- .contact-panel{align-items:flex-start;flex-direction:column;padding:25px}
- .footer-inner{flex-direction:column}
- .experience-card{padding:22px 19px}
- .experience-card h3{font-size:19px}
+
+.menu-btn {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 75px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    background: var(--accent);
+    opacity: .11;
+    filter: blur(140px);
+    border-radius: 50%;
+    right: -100px;
+    top: 100px;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 50px;
+    font-size: 12px;
+    margin-bottom: 23px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #48d597;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #48d597;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(43px, 6.5vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h3 {
+    font-size: clamp(17px, 2vw, 22px);
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 630px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+    border: 1px solid var(--border);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.social-links {
+    display: flex;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.social-links a {
+    color: var(--muted);
+    font-size: 19px;
+    transition: .2s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* CODE CARD */
+
+.code-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transform: rotate(1deg);
+}
+
+.code-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font: 11px 'DM Mono', monospace;
+}
+
+.window-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.window-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff6e75;
+}
+
+.window-dots i:nth-child(2) { background: #f5bd4f; }
+.window-dots i:nth-child(3) { background: #4bc98a; }
+
+.code-content {
+    padding: 25px 20px 30px;
+    font: 12px/2.2 'DM Mono', monospace;
+    color: var(--muted);
+    overflow-x: auto;
+}
+
+.code-content .purple { color: #b9a8ff; }
+.code-content .blue { color: #75cfff; }
+.code-content .green { color: #86d9aa; }
+.code-content .orange { color: #f6b77a; }
+
+.code-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font: 10px 'DM Mono', monospace;
+    color: var(--muted);
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 65px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.stat-card h3 {
+    font: 700 27px 'Space Grotesk', sans-serif;
+    color: var(--accent);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 35px;
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.about-text p + p {
+    margin-top: 15px;
+}
+
+.about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.about-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 17px;
+}
+
+.detail {
+    display: flex;
+    gap: 12px;
+    margin: 13px 0;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.detail i {
+    color: var(--accent);
+    width: 18px;
+    margin-top: 5px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.skill-card {
+    padding: 23px;
+    border-radius: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.skill-card:hover, .project-card:hover, .education-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-icon {
+    font-size: 23px;
+    color: var(--accent);
+    margin-bottom: 13px;
+}
+
+.skill-card h3 {
+    font: 600 17px 'Space Grotesk', sans-serif;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+}
+
+.tech {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+    font: 11px 'DM Mono', monospace;
+}
+
+/* EXPERIENCE */
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin-left: 8px;
+    padding-left: 30px;
+    border-left: 1px solid var(--border);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 42px 20px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 8px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 4px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.timeline-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.timeline-date {
+    color: var(--accent);
+    font: 11px 'DM Mono', monospace;
+}
+
+.timeline-card h3 {
+    font: 600 20px 'Space Grotesk', sans-serif;
+    margin: 7px 0 3px;
+}
+
+.company {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.timeline-card ul {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.timeline-card li {
+    margin: 7px 0;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    transition: .25s;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.project-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--surface2);
+    border-radius: 12px;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.project-type {
+    font: 10px 'DM Mono', monospace;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.project-card h3 {
+    font: 600 20px 'Space Grotesk', sans-serif;
+    margin-bottom: 9px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 19px;
+}
+
+.project-tags span {
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font: 10px 'DM Mono', monospace;
+}
+
+/* EDUCATION */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.education-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 15px;
+    transition: .25s;
+}
+
+.education-card i {
+    color: var(--accent);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.education-card h3 {
+    font: 600 19px 'Space Grotesk', sans-serif;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.education-score {
+    display: inline-block;
+    color: var(--accent);
+    font: 12px 'DM Mono', monospace;
+    margin-top: 13px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    padding: 50px 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.contact-box h2 {
+    font: 700 clamp(28px, 5vw, 42px) 'Space Grotesk', sans-serif;
+    letter-spacing: -1px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 12px auto 25px;
+    max-width: 570px;
+    font-size: 14px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--accent);
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TINY LIGHT C# CURSOR */
+
+#cursorTech {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 99999;
+    pointer-events: none;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: transparent;
+    color: rgba(170, 157, 255, .78);
+    font: 500 8px 'DM Mono', monospace;
+    letter-spacing: .3px;
+    opacity: 0;
+    transform: translate(9px, 9px);
+    transition: opacity .18s ease;
+    text-shadow: 0 0 7px rgba(154,138,255,.25);
+}
+
+#cursorTech.visible {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    #cursorTech { display: none; }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .code-card {
+        max-width: 550px;
+        transform: none;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .section {
+        padding: 75px 0;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        padding-top: 125px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 21px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-box {
+        padding: 35px 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
 </style>
 </head>
 
 <body>
-<header class="navbar">
- <div class="container nav-inner">
-  <a href="#home" class="brand">Radha<span>.</span></a>
-  <nav class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#about">About</a>
-   <a href="#skills">Skills</a>
-   <a href="#experience">Experience</a>
-   <a href="#projects">Projects</a>
-   <a href="#education">Education</a>
-   <a href="#contact">Contact</a>
-  </nav>
-  <div class="nav-actions">
-   <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
-   <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
-  </div>
- </div>
+
+<div id="cursorTech">C#</div>
+
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">Radha<span>.</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="menu-btn" id="menuToggle" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
- <div class="container hero-grid">
-  <div>
-   <div class="availability"><span class="green-dot"></span> SOFTWARE DEVELOPER</div>
-   <h1>Hi, I'm <span class="gradient">Radha Kumari.</span></h1>
-   <div class="hero-subtitle">Associate Software Developer | .NET Developer</div>
-   <p class="hero-description">
-    I build reliable backend applications and practical software solutions
-    using C#, ASP.NET Core, Web API and Microsoft SQL Server.
-    Passionate about clean code, database development and solving real-world
-    engineering problems.
-   </p>
-   <div class="hero-buttons">
-    <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
-    <a class="btn btn-secondary" href="#contact">Let's Connect</a>
-   </div>
-  </div>
+<div class="container">
 
-  <div class="hero-card">
-   <div class="terminal-top"><i></i><i></i><i></i></div>
-   <div class="code-line"><span class="code-key">public class</span> Developer</div>
-   <div class="code-line code-indent">{</div>
-   <div class="code-line code-indent"><span class="code-key">string</span> Name = <span class="code-string">"Radha Kumari"</span>;</div>
-   <div class="code-line code-indent"><span class="code-key">string</span> Role = <span class="code-string">".NET Developer"</span>;</div>
-   <div class="code-line code-indent"><span class="code-key">string</span> Language = <span class="code-string">"C#"</span>;</div>
-   <div class="code-line code-indent"><span class="code-key">string</span> Database = <span class="code-string">"SQL Server"</span>;</div>
-   <div class="code-line code-indent"><span class="code-key">bool</span> ProblemSolver = <span class="code-value">true</span>;</div>
-   <div class="code-line">}</div>
-   <div class="hero-stats">
-    <div class="stat"><strong>10+</strong><span>Projects</span></div>
-    <div class="stat"><strong>2.6+</strong><span>Years*</span></div>
-    <div class="stat"><strong>.NET</strong><span>Specialization</span></div>
-   </div>
-  </div>
- </div>
+    <div class="hero-grid">
+
+        <div class="reveal">
+            <div class="availability">
+                <span class="status-dot"></span>
+                .NET Developer
+            </div>
+
+            <h1>Hi, I'm <span>Radha</span><br>Kumari.</h1>
+
+            <h3>Associate Software Developer | .NET Developer</h3>
+
+            <p class="hero-description">
+                I build practical software solutions using C#, ASP.NET,
+                SQL Server and modern web technologies. I enjoy backend
+                development, database management, application maintenance
+                and solving real-world technical problems.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-code"></i> Explore Projects
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="far fa-envelope"></i> Contact Me
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/radhaR15" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/radha-kumari-339631211" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:radhajha1172@gmail.com" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="code-card">
+                <div class="code-top">
+                    <div class="window-dots">
+                        <i></i><i></i><i></i>
+                    </div>
+                    <span>Developer.cs</span>
+                    <span>C#</span>
+                </div>
+
+                <div class="code-content">
+                    <div><span class="purple">public class</span> <span class="blue">Developer</span></div>
+                    <div>{</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Name = <span class="green">"Radha Kumari"</span>;</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Role = <span class="green">".NET Developer"</span>;</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Language = <span class="green">"C#"</span>;</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Database = <span class="green">"SQL Server"</span>;</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public string</span> Framework = <span class="green">"ASP.NET"</span>;</div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;&nbsp;<span class="purple">public void</span> <span class="blue">BuildSolutions</span>()</div>
+                    <div>&nbsp;&nbsp;{</div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="orange">Learn();</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="orange">Develop();</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="orange">Improve();</span></div>
+                    <div>&nbsp;&nbsp;}</div>
+                    <div>}</div>
+                </div>
+
+                <div class="code-footer">
+                    <span><i class="fas fa-circle" style="color:#4bc98a"></i> Ready to build</span>
+                    <span>UTF-8 | C#</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="stats reveal">
+        <div class="stat-card">
+            <h3>10+</h3>
+            <p>Project Contributions</p>
+        </div>
+        <div class="stat-card">
+            <h3>6–7</h3>
+            <p>Web Forms Projects</p>
+        </div>
+        <div class="stat-card">
+            <h3>C#</h3>
+            <p>Core Development Skill</p>
+        </div>
+    </div>
+
+</div>
 </section>
 
-<section class="section section-alt" id="about">
- <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">01 / INTRODUCTION</span>
-   <h2>About Me</h2>
-   <p>A little about my development journey.</p>
-  </div>
-  <div class="about-grid">
-   <div class="about-copy">
-    <p>
-     I am a software developer specializing in the Microsoft .NET
-     ecosystem, with professional experience in building and maintaining
-     web applications and backend services.
-    </p>
-    <p>
-     My technical experience includes C#, ASP.NET Core, ASP.NET Web Forms,
-     REST APIs, Entity Framework, LINQ and Microsoft SQL Server. I also
-     work with JavaScript, jQuery, HTML, CSS and Bootstrap.
-    </p>
-    <p>
-     I enjoy understanding business requirements, writing maintainable code,
-     optimizing database queries and resolving application issues.
-     I believe in continuous learning and practical problem-solving.
-    </p>
-   </div>
-   <div class="about-panel">
-    <div class="info-row"><span>Full Name</span><strong>Radha Kumari</strong></div>
-    <div class="info-row"><span>Role</span><strong>.NET Developer</strong></div>
-    <div class="info-row"><span>Specialization</span><strong>C# & .NET</strong></div>
-    <div class="info-row"><span>Current Focus</span><strong>Backend Development</strong></div>
-    <div class="info-row"><span>Education</span><strong>MCA</strong></div>
-    <div class="info-row"><span>Projects</span><strong>10+ Contributions</strong></div>
-   </div>
-  </div>
- </div>
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">01 / About Me</div>
+        <h2>Turning ideas into solutions.</h2>
+        <p>A little introduction about my professional journey.</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-text reveal">
+            <p>
+                I am a .NET Developer with professional experience in
+                software development, application maintenance and
+                database-driven web applications.
+            </p>
+
+            <p>
+                My technical experience includes C#, ASP.NET Web Forms,
+                ASP.NET Core, MVC, Web API, SQL Server, Entity Framework
+                and JavaScript. I have worked on multiple web application
+                projects and contributed to development, debugging,
+                support and database-related tasks.
+            </p>
+
+            <p>
+                I believe in writing maintainable code, understanding
+                business requirements and continuously improving my
+                technical skills.
+            </p>
+        </div>
+
+        <div class="about-card reveal">
+            <h3>Quick Information</h3>
+
+            <div class="detail">
+                <i class="fas fa-user"></i>
+                <span>Radha Kumari</span>
+            </div>
+
+            <div class="detail">
+                <i class="fas fa-briefcase"></i>
+                <span>.NET Developer</span>
+            </div>
+
+            <div class="detail">
+                <i class="fas fa-code"></i>
+                <span>C# / ASP.NET / SQL Server</span>
+            </div>
+
+            <div class="detail">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Master of Computer Applications</span>
+            </div>
+
+            <div class="detail">
+                <i class="fas fa-envelope"></i>
+                <span>radhajha1172@gmail.com</span>
+            </div>
+        </div>
+
+    </div>
+</div>
 </section>
 
+<!-- SKILLS -->
 <section class="section" id="skills">
- <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">02 / TECH STACK</span>
-   <h2>Technical Skills</h2>
-   <p>Tools and technologies I use to build software.</p>
-  </div>
+<div class="container">
 
-  <div class="skill-grid">
-   <div class="skill-card">
-    <div class="skill-icon">⌘</div>
-    <h3>Backend Development</h3>
-    <p>C#, ASP.NET Core, ASP.NET MVC, ASP.NET Web Forms, .NET 8, RESTful Web API.</p>
-   </div>
-   <div class="skill-card">
-    <div class="skill-icon">▤</div>
-    <h3>Database & ORM</h3>
-    <p>Microsoft SQL Server, Stored Procedures, Joins, Query Optimization, Entity Framework, LINQ.</p>
-   </div>
-   <div class="skill-card">
-    <div class="skill-icon">◈</div>
-    <h3>Frontend Development</h3>
-    <p>HTML5, CSS3, JavaScript, jQuery, Bootstrap and responsive UI integration.</p>
-   </div>
-   <div class="skill-card">
-    <div class="skill-icon">⇄</div>
-    <h3>API & Integration</h3>
-    <p>REST API development, JSON, API integration, authentication and debugging.</p>
-   </div>
-   <div class="skill-card">
-    <div class="skill-icon">⚙</div>
-    <h3>Tools & Workflow</h3>
-    <p>Visual Studio, VS Code, SQL Server Management Studio, Postman, Swagger, Git and Azure DevOps.</p>
-   </div>
-   <div class="skill-card">
-    <div class="skill-icon">⌁</div>
-    <h3>Development Practices</h3>
-    <p>Debugging, bug fixing, production support, application maintenance and problem-solving.</p>
-   </div>
-  </div>
+    <div class="section-heading reveal">
+        <div class="eyebrow">02 / Technical Skills</div>
+        <h2>My technology stack.</h2>
+        <p>Tools and technologies I work with.</p>
+    </div>
 
-  <div class="tech-cloud" id="globalTech">
-   <button class="tech-bubble" onclick="selectGlobalTech('C#',this)">C#</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('ASP.NET Core',this)">ASP.NET Core</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('.NET',this)">.NET</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('ASP.NET MVC',this)">ASP.NET MVC</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Web Forms',this)">Web Forms</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Web API',this)">Web API</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('SQL Server',this)">SQL Server</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Entity Framework',this)">Entity Framework</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('LINQ',this)">LINQ</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('JavaScript',this)">JavaScript</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('jQuery',this)">jQuery</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Bootstrap',this)">Bootstrap</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Postman',this)">Postman</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Swagger',this)">Swagger</button>
-   <button class="tech-bubble" onclick="selectGlobalTech('Azure DevOps',this)">Azure DevOps</button>
-  </div>
-  <div class="tech-output" id="globalTechOutput"></div>
- </div>
+    <div class="skills-grid">
+
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-code"></i></div>
+            <h3>Backend Development</h3>
+            <p>C#, ASP.NET Core, ASP.NET MVC, ASP.NET Web Forms, .NET 8, .NET 10 and Web API.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-database"></i></div>
+            <h3>Database</h3>
+            <p>Microsoft SQL Server, Stored Procedures, Joins, Database Design, Query Optimization and CRUD.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-layer-group"></i></div>
+            <h3>ORM & Data Access</h3>
+            <p>Entity Framework, Entity Framework Core, LINQ and ADO.NET.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-window-maximize"></i></div>
+            <h3>Frontend Development</h3>
+            <p>HTML5, CSS3, Bootstrap, JavaScript, jQuery and basic React familiarity.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-vial"></i></div>
+            <h3>API & Testing Tools</h3>
+            <p>REST APIs, API Integration, Postman, Swagger and API debugging.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-tools"></i></div>
+            <h3>Tools & Support</h3>
+            <p>Visual Studio, VS Code, Azure DevOps, Git, Excel, Production Support and Debugging.</p>
+        </div>
+
+    </div>
+
+    <div class="tech-list reveal">
+        <span class="tech">C#</span>
+        <span class="tech">ASP.NET Core</span>
+        <span class="tech">ASP.NET Web Forms</span>
+        <span class="tech">MVC</span>
+        <span class="tech">Web API</span>
+        <span class="tech">.NET 8</span>
+        <span class="tech">.NET 10</span>
+        <span class="tech">SQL Server</span>
+        <span class="tech">Stored Procedures</span>
+        <span class="tech">Entity Framework</span>
+        <span class="tech">LINQ</span>
+        <span class="tech">JavaScript</span>
+        <span class="tech">jQuery</span>
+        <span class="tech">Bootstrap</span>
+        <span class="tech">Postman</span>
+        <span class="tech">Swagger</span>
+        <span class="tech">Azure DevOps</span>
+        <span class="tech">Excel</span>
+    </div>
+
+</div>
 </section>
 
-<section class="section section-alt" id="experience">
- <div class="container experience-wrap">
-  <div class="section-heading">
-   <span class="eyebrow">03 / CAREER JOURNEY</span>
-   <h2>Professional Experience</h2>
-   <p>My journey from internship to software development.</p>
-  </div>
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+<div class="container">
 
-  <div class="experience-timeline">
-
-   <!-- Associate role appears first -->
-   <article class="experience-card">
-    <span class="experience-dot"></span>
-    <span class="experience-date">AUG 2024 — OCT 2026</span>
-    <h3>Associate Software Developer</h3>
-    <h4>ENK Technologies Pvt. Ltd.</h4>
-    <p>
-     Worked on enterprise applications and backend development,
-     contributing to REST API integration, SQL Server database operations,
-     stored procedures, application maintenance, debugging and production
-     issue resolution.
-    </p>
-    <div class="tech-cloud">
-     <button class="tech-bubble" onclick="showExperienceTech('C#',this)">C#</button>
-     <button class="tech-bubble" onclick="showExperienceTech('ASP.NET Core',this)">ASP.NET Core</button>
-     <button class="tech-bubble" onclick="showExperienceTech('.NET',this)">.NET</button>
-     <button class="tech-bubble" onclick="showExperienceTech('Web API',this)">Web API</button>
-     <button class="tech-bubble" onclick="showExperienceTech('SQL Server',this)">SQL Server</button>
-     <button class="tech-bubble" onclick="showExperienceTech('Entity Framework',this)">Entity Framework</button>
-     <button class="tech-bubble" onclick="showExperienceTech('LINQ',this)">LINQ</button>
+    <div class="section-heading reveal">
+        <div class="eyebrow">03 / Experience</div>
+        <h2>Professional journey.</h2>
+        <p>My work experience and professional growth.</p>
     </div>
-    <div class="tech-output"></div>
-   </article>
 
-   <!-- Internship appears second -->
-   <article class="experience-card">
-    <span class="experience-dot"></span>
-    <span class="experience-date">MAR 2024 — JUL 2024</span>
-    <h3>Software Intern</h3>
-    <h4>Virtuzo Infosystems Pvt. Ltd.</h4>
-    <p>
-     Started my professional journey by contributing to .NET-based
-     applications, working with ASP.NET Web Forms, Web API, SQL Server,
-     bug fixing, application maintenance and technical support.
-    </p>
-    <div class="tech-cloud">
-     <button class="tech-bubble" onclick="showExperienceTech('C#',this)">C#</button>
-     <button class="tech-bubble" onclick="showExperienceTech('ASP.NET Web Forms',this)">ASP.NET Web Forms</button>
-     <button class="tech-bubble" onclick="showExperienceTech('SQL Server',this)">SQL Server</button>
-     <button class="tech-bubble" onclick="showExperienceTech('Web API',this)">Web API</button>
-     <button class="tech-bubble" onclick="showExperienceTech('JavaScript',this)">JavaScript</button>
+    <div class="timeline">
+
+        <div class="timeline-item reveal">
+            <div class="timeline-card">
+                <div class="timeline-date">AUGUST 2024 – OCTOBER 2026</div>
+                <h3>Associate Software Developer</h3>
+                <div class="company">ENK Technologies Pvt. Ltd.</div>
+
+                <ul>
+                    <li>Worked on C# and ASP.NET-based web application development.</li>
+                    <li>Developed and maintained database-driven applications using Microsoft SQL Server.</li>
+                    <li>Worked with SQL queries, Stored Procedures, debugging and application enhancements.</li>
+                    <li>Contributed to application maintenance, issue resolution and production support.</li>
+                    <li>Worked with frontend technologies including JavaScript, jQuery, HTML, CSS and Bootstrap.</li>
+                </ul>
+
+                <div class="project-tags">
+                    <span>C#</span>
+                    <span>ASP.NET</span>
+                    <span>SQL Server</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-card">
+                <div class="timeline-date">MARCH 2024 – JULY 2024</div>
+                <h3>Software Intern</h3>
+                <div class="company">Virtuzo Infosystems Pvt. Ltd.</div>
+
+                <ul>
+                    <li>Worked on web application development using ASP.NET and .NET technologies.</li>
+                    <li>Assisted with bug fixing, application maintenance and technical support.</li>
+                    <li>Worked with Microsoft SQL Server for database operations and queries.</li>
+                    <li>Gained practical experience in debugging and understanding existing applications.</li>
+                </ul>
+
+                <div class="project-tags">
+                    <span>C#</span>
+                    <span>ASP.NET</span>
+                    <span>SQL Server</span>
+                    <span>Web Development</span>
+                </div>
+            </div>
+        </div>
+
     </div>
-    <div class="tech-output"></div>
-   </article>
-
-  </div>
- </div>
+</div>
 </section>
 
+<!-- PROJECTS -->
 <section class="section" id="projects">
- <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">04 / SELECTED WORK</span>
-   <h2>Projects & Contributions</h2>
-   <p>Experience across business applications and software solutions.</p>
-  </div>
+<div class="container">
 
-  <div class="project-grid">
-   <article class="project-card">
-    <span class="project-number">PROJECT 01</span>
-    <h3>Colt Wireless</h3>
-    <p>Worked on telecom application workflows, backend functionality, API integration and database operations.</p>
-    <div class="project-tags"><span>C#</span><span>.NET</span><span>SQL Server</span><span>Web API</span></div>
-   </article>
-   <article class="project-card">
-    <span class="project-number">PROJECT 02</span>
-    <h3>ENK Utel</h3>
-    <p>Contributed to telecom-related application features, data handling and application support.</p>
-    <div class="project-tags"><span>ASP.NET</span><span>SQL Server</span><span>Backend</span></div>
-   </article>
-   <article class="project-card">
-    <span class="project-number">PROJECT 03</span>
-    <h3>Global Project</h3>
-    <p>Worked on application development tasks, database functionality, integrations and maintenance.</p>
-    <div class="project-tags"><span>C#</span><span>Web API</span><span>SQL</span></div>
-   </article>
-   <article class="project-card">
-    <span class="project-number">PROJECT 04</span>
-    <h3>GS POSA</h3>
-    <p>Contributed to software functionality, application workflows and database-related development.</p>
-    <div class="project-tags"><span>.NET</span><span>SQL Server</span><span>Development</span></div>
-   </article>
-   <article class="project-card">
-    <span class="project-number">PROJECT 05</span>
-    <h3>SIM Activation Platforms</h3>
-    <p>Experience with telecom application workflows related to SIM activation and business operations.</p>
-    <div class="project-tags"><span>ASP.NET</span><span>Web Forms</span><span>SQL</span></div>
-   </article>
-   <article class="project-card">
-    <span class="project-number">PROJECT 06</span>
-    <h3>Commission & Reconciliation</h3>
-    <p>Worked on business data processing and reconciliation-related application functionality.</p>
-    <div class="project-tags"><span>C#</span><span>SQL Server</span><span>Stored Procedures</span></div>
-   </article>
-  </div>
+    <div class="section-heading reveal">
+        <div class="eyebrow">04 / Projects</div>
+        <h2>Selected project work.</h2>
+        <p>Web application projects and development experience.</p>
+    </div>
 
-  <p class="project-note">
-   10+ project contributions across enterprise applications, telecom
-   platforms, Web Forms applications, APIs and backend development.
-  </p>
- </div>
+    <div class="projects-grid">
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
+                <span class="project-type">WEB FORMS</span>
+            </div>
+            <h3>ENK</h3>
+            <p>
+                Worked on an ASP.NET Web Forms-based application,
+                contributing to C# development, SQL Server database
+                operations, maintenance and issue resolution.
+            </p>
+            <div class="project-tags">
+                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-building"></i></div>
+                <span class="project-type">WEB FORMS</span>
+            </div>
+            <h3>BNK</h3>
+            <p>
+                Contributed to an ASP.NET Web Forms project involving
+                application development, database-related work and
+                ongoing maintenance.
+            </p>
+            <div class="project-tags">
+                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-globe"></i></div>
+                <span class="project-type">WEB FORMS</span>
+            </div>
+            <h3>GLOBAL</h3>
+            <p>
+                Worked on an ASP.NET Web Forms-based web application,
+                supporting development tasks, SQL operations and
+                application-level improvements.
+            </p>
+            <div class="project-tags">
+                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-top">
+                <div class="project-icon"><i class="fas fa-server"></i></div>
+                <span class="project-type">WEB FORMS</span>
+            </div>
+            <h3>GS</h3>
+            <p>
+                Contributed to an ASP.NET Web Forms project with
+                C# development, database interaction, debugging
+                and application support.
+            </p>
+            <div class="project-tags">
+                <span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span>
+            </div>
+        </div>
+
+    </div>
+</div>
 </section>
 
-<section class="section section-alt" id="education">
- <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">05 / EDUCATION</span>
-   <h2>Academic Background</h2>
-   <p>My educational foundation.</p>
-  </div>
-  <div class="education-grid">
-   <div class="education-card">
-    <h3>Master of Computer Applications (MCA)</h3>
-    <p>Postgraduate education in computer applications.</p>
-   </div>
-   <div class="education-card">
-    <h3>Bachelor of Computer Applications (BCA)</h3>
-    <p>Undergraduate degree in computer applications.</p>
-    <strong>89.9%</strong>
-   </div>
-  </div>
- </div>
+<!-- EDUCATION -->
+<section class="section" id="education">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">05 / Education</div>
+        <h2>Academic background.</h2>
+        <p>My educational qualifications.</p>
+    </div>
+
+    <div class="education-grid">
+
+        <div class="education-card reveal">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Master of Computer Applications</h3>
+            <p>Postgraduate Degree</p>
+            <span class="education-score">8.99 CGPA</span>
+        </div>
+
+        <div class="education-card reveal">
+            <i class="fas fa-university"></i>
+            <h3>Bachelor of Computer Applications</h3>
+            <p>Undergraduate Degree</p>
+            <span class="education-score">82.33%</span>
+        </div>
+
+    </div>
+</div>
 </section>
 
+<!-- CONTACT -->
 <section class="section" id="contact">
- <div class="container">
-  <div class="contact-panel">
-   <div>
-    <span class="eyebrow">06 / GET IN TOUCH</span>
-    <h2>Let's Build Something.</h2>
-    <p>Open to opportunities in .NET development and software engineering.</p>
-   </div>
-   <div class="contact-links">
-    <a href="mailto:radhajha1172@gmail.com">✉ radhajha1172@gmail.com</a>
-    <a href="https://linkedin.com/in/radha-kumari-339631211" target="_blank" rel="noopener">↗ LinkedIn Profile</a>
-    <a href="https://github.com/radhaR15" target="_blank" rel="noopener">↗ GitHub Profile</a>
-   </div>
-  </div>
- </div>
+<div class="container">
+
+    <div class="contact-box reveal">
+        <div class="eyebrow">06 / Get In Touch</div>
+        <h2>Let's build something great.</h2>
+
+        <p>
+            I am interested in exploring software development
+            opportunities where I can contribute my .NET skills
+            and continue growing as a developer.
+        </p>
+
+        <div class="contact-links">
+            <a href="mailto:radhajha1172@gmail.com" class="btn btn-primary">
+                <i class="fas fa-envelope"></i> Send Email
+            </a>
+
+            <a href="https://linkedin.com/in/radha-kumari-339631211"
+               target="_blank" class="btn btn-secondary">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+
+            <a href="https://github.com/radhaR15"
+               target="_blank" class="btn btn-secondary">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
+
+</div>
 </section>
+
 </main>
 
-<footer class="footer">
- <div class="container footer-inner">
-  <span>© 2026 Radha Kumari. All rights reserved.</span>
-  <span>Designed & Developed with C# mindset and creativity.</span>
- </div>
+<footer>
+    <div class="container">
+        Designed & Developed by <span>Radha Kumari</span>
+        · Built with C# mindset and creativity.
+    </div>
 </footer>
 
 <script>
-// Theme switcher
+// DARK / LIGHT THEME
 const themeToggle = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('radha-portfolio-theme');
+const themeIcon = themeToggle.querySelector('i');
 
-if(savedTheme === 'light'){
- document.body.classList.add('light');
- themeToggle.textContent = '☾';
+function applyTheme(theme) {
+    document.body.classList.toggle('light', theme === 'light');
+    themeIcon.className = theme === 'light'
+        ? 'fas fa-moon'
+        : 'fas fa-sun';
+    localStorage.setItem('portfolio-theme', theme);
 }
 
-themeToggle.addEventListener('click',()=>{
- document.body.classList.toggle('light');
- const isLight = document.body.classList.contains('light');
- themeToggle.textContent = isLight ? '☾' : '☀';
- localStorage.setItem('radha-portfolio-theme',isLight ? 'light' : 'dark');
+const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const newTheme = document.body.classList.contains('light')
+        ? 'dark'
+        : 'light';
+    applyTheme(newTheme);
 });
 
-// Mobile navigation
+// MOBILE MENU
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click',()=>{
- navLinks.classList.toggle('open');
- menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    menuToggle.innerHTML = navLinks.classList.contains('open')
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
 });
 
-document.querySelectorAll('.nav-links a').forEach(link=>{
- link.addEventListener('click',()=>{
-  navLinks.classList.remove('open');
-  menuToggle.textContent = '☰';
- });
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    });
 });
 
-// Clickable global technology bubbles
-function selectGlobalTech(name,button){
- document.querySelectorAll('#globalTech .tech-bubble').forEach(item=>{
-  item.classList.remove('active');
- });
- button.classList.add('active');
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
 
- const output = document.getElementById('globalTechOutput');
- output.textContent = 'Selected technology: ' + name;
- output.classList.add('show');
-}
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
 
-// Clickable experience technology bubbles
-function showExperienceTech(name,button){
- const card = button.closest('.experience-card');
- const output = card.querySelector('.tech-output');
+// TINY LIGHT C# MOUSE INDICATOR
+const cursorTech = document.getElementById('cursorTech');
 
- card.querySelectorAll('.tech-bubble').forEach(item=>{
-  item.classList.remove('active');
- });
- button.classList.add('active');
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('mousemove', function(event) {
+        cursorTech.style.left = event.clientX + 'px';
+        cursorTech.style.top = event.clientY + 'px';
+        cursorTech.classList.add('visible');
+    });
 
- output.textContent = 'Technology: ' + name;
- output.classList.add('show');
+    document.addEventListener('mouseleave', function() {
+        cursorTech.classList.remove('visible');
+    });
+
+    document.addEventListener('mouseenter', function() {
+        cursorTech.classList.add('visible');
+    });
+
+    document.addEventListener('click', function(event) {
+        cursorTech.style.left = event.clientX + 'px';
+        cursorTech.style.top = event.clientY + 'px';
+        cursorTech.classList.add('visible');
+    });
 }
 </script>
+
 </body>
 </html>
